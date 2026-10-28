@@ -1,0 +1,84 @@
+# Pipeline settings. Everything tunable lives here, nothing is hidden in code.
+# Thresholds are applied AFTER fetching, so you can change them without downloading again.
+
+dates:
+  start: "2018-10-01"        # ICESat-2 launched Sept 2018
+  end: "2026-10-01"
+
+icesat2:
+  short_name: ATL08
+  version: null              # null = newest available (version 7 at the time of writing)
+  max_retries: 3
+  # Keep a point only if (applied in etl/02_consolidate_icesat2.py):
+  filters:
+    elevation_min_m: -100.0
+    elevation_max_m: 3000.0   # highest Ghats peak (Anamudi) is 2,695 m
+    terrain_flg_good: 0       # kept from the plains pipeline (terrain_flg == 0). Verify in the ATL08 data dictionary.
+    max_h_te_uncertainty_m: 20.0   # null = off. EDA reports error vs this value so you can tighten it with evidence.
+    min_n_te_photons: 50      # the ATL08 guide says segments below 50 photons have no valid heights
+    strong_beams_only: true   # strong beams = spots 1, 3, 5 (ATL08 v7 user guide)
+    require_layer_flag_zero: false     # cloud/blowing-snow screen from ATL09; off until its meaning is checked
+    max_abs_error_m: null              # null = keep everything; gross outliers are only FLAGGED
+
+datum:
+  # ICESat-2 heights vs CartoDEM heights must be in the same vertical datum. The plains project used
+  # h_te_best_fit as is and got a small bias, so "as_is" is the default. Run etl/03_check_datum.py:
+  # if the median error of a tile is more than ~10 m, the datums differ.
+  mode: as_is                # as_is | subtract_geoid  (subtract_geoid needs the 'geoid' field in the points)
+  max_tile_median_abs_m: 10.0
+
+cartodem:
+  tile_dir: raw/cartodem/tiles     # you place the Bhuvan/Bhoonidhi downloads here (manual step)
+  nodata: -32768.0                 # CartoDEM GDAL_NODATA tag, confirmed in the plains project
+  valid_min_m: -100.0
+  valid_max_m: 3200.0
+
+copernicus_dem:
+  enabled: true                    # baseline + feature (cop_minus_carto). Planetary Computer, no login.
+  collection: cop-dem-glo-30
+
+sentinel2:
+  enabled: true                    # Planetary Computer, no login
+  collection: sentinel-2-l2a
+  bands: [B02, B03, B04, B08, B11, B12]
+  years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  # Dry-season composite. Months are a cyclic run; [12, 1, 2, 3] means December of year-1 to March of year.
+  season_months: [12, 1, 2, 3]
+  max_cloud_pct: 30
+  max_scenes_per_mgrs: 6           # lowest-cloud scenes kept per Sentinel-2 granule square
+  scl_valid_classes: [4, 5, 6]     # vegetation, not-vegetated, water (cloud, shadow, snow excluded)
+
+sentinel1:
+  enabled: false                   # the plains project dropped radar (88% missing, no accuracy gain). Turn on to fetch.
+  collection: sentinel-1-iw        # Copernicus Data Space (needs CDSE_CLIENT_ID / CDSE_CLIENT_SECRET)
+  resolution_m: 30
+  sub_tile_deg: 0.5
+  window_days: 90
+
+worldcover:
+  enabled: true                    # Planetary Computer, no login
+  collection: esa-worldcover
+  year: 2021
+  fraction_classes: {tree: 10, shrub: 20, grass: 30, crop: 40, built: 50, water: 80}
+
+canopy_height:
+  # Optional. Put one or more GeoTIFFs of canopy height (metres) in data/external/canopy_height/.
+  # Suggested sources (download by hand): Potapov et al. 2021 GEDI/Landsat 30 m, ETH Lang et al. 2023 10 m.
+  # If the folder is empty the canopy-height feature is simply left out.
+  dir: external/canopy_height
+
+splits:
+  n_strips: 5                      # latitude strips per region
+  block_km: 10.0
+  buffer_km: 5.0
+  seed: 42
+  # Rule written BEFORE any model is scored: the frozen strip is the one whose median slope is closest
+  # to the region's overall median slope (ties go to the lower strip number). It is never used for
+  # fitting, tuning or choosing features or methods.
+  frozen_rule: median_slope_closest
+
+eda:
+  variogram_subsample: 3000
+  scatter_sample: 5000
+  histogram_bins: 50
+  grid_cell_deg: 0.05
