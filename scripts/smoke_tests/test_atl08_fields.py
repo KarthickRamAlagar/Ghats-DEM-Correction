@@ -35,7 +35,7 @@ def main() -> None:
         print("\nbeam attrs:", {k: v for k, v in h[gt].attrs.items() if "beam" in k or "spot" in k})
     from ghats_dem.regions import build_regions, union_polygon
     df, missing = I2.extract_points_from_atl08(f, union_polygon(build_regions()), g[0]["meta"]["native-id"])
-    print(f"\npoints inside the Ghats corridors: {len(df)}   missing fields: {missing or 'none'}")
+    print(f"\npoints inside Tamil Nadu: {len(df)}   missing fields: {missing or 'none'}")
     if len(df):
         print(df[["elevation_ref", "h_te_uncertainty", "atl08_terrain_slope", "n_te_photons", "h_canopy", "terrain_flg"]].describe().round(2).to_string())
         print("terrain_flg values:", df["terrain_flg"].value_counts(dropna=False).to_dict())

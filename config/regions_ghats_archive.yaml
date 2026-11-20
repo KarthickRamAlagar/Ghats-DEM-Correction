@@ -1,0 +1,78 @@
+# ARCHIVE (not loaded by the pipeline): the original two-corridor Western + Eastern Ghats design. Kept for the thesis and for the unit tests of the corridor code.
+#
+# Each region is a CORRIDOR = crest line(s) buffered by buffer_deg (in degrees, lon/lat).
+# Corridors, not bounding rectangles: rectangles around both ranges would be ~2.8 billion
+# 30 m pixels, the corridors are ~0.6 billion.
+#
+# IMPORTANT: the crest lines below are APPROXIMATE. They were drawn from the positions of
+# named hills and the extents stated on Wikipedia, the IISc flora pages and the Anna University
+# Eastern Ghats page. They are NOT an official boundary. Check them on a map
+# (run: uv run python etl/00_plan_tiles.py --plot) and edit the points if a hill range is missed.
+# Order of every point is [longitude, latitude].
+
+grid:
+  crs: "EPSG:4326"
+  pixel_deg: 0.000277777777777778   # exactly 1 arc-second = 1/3600 deg (~30.9 m N-S, ~28.6-30.6 m E-W)
+  tile_deg: 1.0                     # processing unit: 1 x 1 degree = 3600 x 3600 pixels
+  halo_px: 8                        # extra pixels around each tile so slope/curvature have no edge error
+
+regions:
+  western_ghats:
+    name: "Western Ghats (Sahyadri)"
+    # Source statements: begins south of the Satpura range at the Tapti (Gujarat-Maharashtra border),
+    # ends at Swamithoppe / Kanyakumari (Wikipedia). Includes Kerala, Karnataka, Goa, Maharashtra,
+    # Gujarat and the Tamil Nadu part (Nilgiris, Anamalai, Palani, Cardamom, Agasthyamalai).
+    buffer_deg: 0.6
+    centerlines:
+      - name: main_crest
+        points:
+          - [73.70, 21.20]   # Tapti / Dangs, northern start
+          - [73.70, 20.60]
+          - [73.50, 19.90]   # Nashik area
+          - [73.50, 19.10]
+          - [73.65, 17.90]   # Mahabaleshwar area
+          - [74.00, 15.95]
+          - [74.40, 15.40]
+          - [75.25, 13.20]   # Kudremukh area
+          - [75.70, 12.60]   # Kodagu
+          - [75.90, 11.90]   # Wayanad
+          - [76.73, 11.40]   # Nilgiris (Doddabetta)
+          - [77.07, 10.17]   # Anamalai / Anamudi
+          - [77.20, 9.50]    # Cardamom hills
+          - [77.25, 8.63]    # Agasthyamalai
+          - [77.50, 8.15]    # Kanyakumari / Swamithoppe, southern end
+    strips: 5
+
+  eastern_ghats:
+    name: "Eastern Ghats"
+    # Source statements: starts north of the Mahanadi in Odisha (Similipal is the farthest northern
+    # extension), crosses Odisha, Andhra Pradesh, Telangana, Karnataka and Tamil Nadu; southernmost
+    # hills are Sirumalai, Alagar and Karanthamalai (Vaigai basin); the range meets the Western
+    # Ghats at the Nilgiris. The Cauvery CUTS ACROSS the range, it is not an end point.
+    buffer_deg: 0.75
+    centerlines:
+      - name: main_chain
+        points:
+          - [86.30, 21.70]   # Similipal, northern end
+          - [85.50, 21.00]
+          - [84.30, 20.00]
+          - [84.35, 18.97]
+          - [82.90, 18.65]   # Koraput / Deomali area
+          - [81.50, 17.50]
+          - [79.20, 15.70]   # Nallamala
+          - [79.10, 14.00]   # Seshachalam
+          - [78.80, 12.50]   # Javadi
+          - [78.20, 11.80]   # Shevaroy
+          - [78.40, 11.30]   # Kolli / Pachaimalai
+          - [78.00, 10.20]   # Sirumalai
+          - [78.20, 10.05]   # Alagar, southern end (Vaigai basin)
+      - name: biligiri_nilgiri_spur
+        points:                # Biligiri Rangan and Male Mahadeshwara hills to the Nilgiri junction
+          - [78.20, 11.80]
+          - [77.50, 11.90]
+          - [77.14, 11.97]
+          - [76.75, 11.50]
+    strips: 5
+
+# Tamil Nadu has BOTH ranges. It is not split by district (Dindigul has Palani hills in the
+# west and Sirumalai in the east); each point is assigned to the nearer crest line instead.

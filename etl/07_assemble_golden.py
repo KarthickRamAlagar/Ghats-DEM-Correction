@@ -23,7 +23,7 @@ def main() -> None:
     if not files:
         raise SystemExit("No merged tiles. Run etl/06_merge_tiles.py first.")
     df = assemble_golden([pd.read_parquet(f) for f in files])
-    log.info(f"{len(df):,} rows from {len(files)} tiles ({df.attrs.get('dropped_no_dem_or_outside', 0):,} dropped: no DEM / outside corridors)")
+    log.info(f"{len(df):,} rows from {len(files)} tiles ({df.attrs.get('dropped_no_dem_or_outside', 0):,} dropped: no DEM / outside Tamil Nadu)")
 
     df["is_gross_outlier"] = flag_gross_outliers(df)           # flagged, never deleted
     sp = make_splits(df)

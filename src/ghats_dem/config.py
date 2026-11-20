@@ -36,6 +36,11 @@ CDSE_CLIENT_ID = os.getenv("CDSE_CLIENT_ID")
 CDSE_CLIENT_SECRET = os.getenv("CDSE_CLIENT_SECRET")
 BHUVAN_USERNAME = os.getenv("BHUVAN_USERNAME")
 BHUVAN_PASSWORD = os.getenv("BHUVAN_PASSWORD")
+CDSAPI_KEY = os.getenv("CDSAPI_KEY")                 # Copernicus EWDS key for GloFAS (same Copernicus account)
+CDSAPI_URL = os.getenv("CDSAPI_URL", "https://ewds.climate.copernicus.eu/api")
+DATA_GOV_IN_KEY = os.getenv("DATA_GOV_IN_KEY")       # data.gov.in key for the NIN health facilities
+BHOONIDHI_USER_ID = os.getenv("BHOONIDHI_USER_ID")   # free Bhoonidhi (NRSC) login, for the CartoDEM API
+BHOONIDHI_PASSWORD = os.getenv("BHOONIDHI_PASSWORD")
 
 TARGET_COLUMN = "elevation_error_signed"  # = elevation_ref - raw_z ; corrected = raw_z + predicted error
 
@@ -50,6 +55,17 @@ def load_regions_cfg() -> dict:
 def load_pipeline_cfg() -> dict:
     with open(CONFIG_DIR / "pipeline.yaml", "r", encoding="utf-8") as f:
         return yaml.safe_load(f)
+
+
+@lru_cache(maxsize=1)
+def load_external_cfg() -> dict:
+    with open(CONFIG_DIR / "external.yaml", "r", encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def external_dir(*parts: str) -> Path:
+    """data/external/<parts...> (the folder is not created here)."""
+    return DATA_EXTERNAL.joinpath(*parts)
 
 
 def grid_cfg() -> dict:

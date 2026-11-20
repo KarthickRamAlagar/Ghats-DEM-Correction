@@ -12,7 +12,7 @@ icesat2:
   # Keep a point only if (applied in etl/02_consolidate_icesat2.py):
   filters:
     elevation_min_m: -100.0
-    elevation_max_m: 3000.0   # highest Ghats peak (Anamudi) is 2,695 m
+    elevation_max_m: 3000.0   # highest peak in the region (Anamudi, just across the border in Kerala) is 2,695 m; Doddabetta in Tamil Nadu is 2,637 m
     terrain_flg_good: 0       # kept from the plains pipeline (terrain_flg == 0). Verify in the ATL08 data dictionary.
     max_h_te_uncertainty_m: 20.0   # null = off. EDA reports error vs this value so you can tighten it with evidence.
     min_n_te_photons: 50      # the ATL08 guide says segments below 50 photons have no valid heights
@@ -38,7 +38,7 @@ copernicus_dem:
   collection: cop-dem-glo-30
 
 sentinel2:
-  enabled: true                    # Planetary Computer, no login
+  enabled: true                    # ON (kept for the Maths engine; Planetary Computer, no login). Slow: run it after the quick sources
   collection: sentinel-2-l2a
   bands: [B02, B03, B04, B08, B11, B12]
   years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
@@ -49,14 +49,14 @@ sentinel2:
   scl_valid_classes: [4, 5, 6]     # vegetation, not-vegetated, water (cloud, shadow, snow excluded)
 
 sentinel1:
-  enabled: false                   # the plains project dropped radar (88% missing, no accuracy gain). Turn on to fetch.
+  enabled: true                    # ON by choice. NOTE: the plains project found 88% missing and no accuracy gain; needs CDSE_CLIENT_ID/SECRET in .env
   collection: sentinel-1-iw        # Copernicus Data Space (needs CDSE_CLIENT_ID / CDSE_CLIENT_SECRET)
   resolution_m: 30
   sub_tile_deg: 0.5
   window_days: 90
 
 worldcover:
-  enabled: true                    # Planetary Computer, no login
+  enabled: true                    # ON (kept for the Maths engine; Planetary Computer, no login). Slow: run it after the quick sources
   collection: esa-worldcover
   year: 2021
   fraction_classes: {tree: 10, shrub: 20, grass: 30, crop: 40, built: 50, water: 80}

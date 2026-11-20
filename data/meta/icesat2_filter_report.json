@@ -1,0 +1,52 @@
+{
+  "raw_points": 5807167,
+  "kept_points": 977527,
+  "steps": [
+    {
+      "filter": "elevation range",
+      "active": true,
+      "removed": 2154,
+      "remaining": 5805013
+    },
+    {
+      "filter": "terrain_flg good",
+      "active": true,
+      "removed": 3713564,
+      "remaining": 2091449
+    },
+    {
+      "filter": "h_te_uncertainty",
+      "active": true,
+      "removed": 338939,
+      "remaining": 1752510
+    },
+    {
+      "filter": "n_te_photons",
+      "active": true,
+      "removed": 574758,
+      "remaining": 1177752
+    },
+    {
+      "filter": "strong beams only",
+      "active": true,
+      "removed": 200225,
+      "remaining": 977527
+    },
+    {
+      "filter": "layer_flag == 0",
+      "active": false,
+      "removed": 0,
+      "remaining": 977527
+    }
+  ],
+  "filters": {
+    "elevation_min_m": -100.0,
+    "elevation_max_m": 3000.0,
+    "terrain_flg_good": 0,
+    "max_h_te_uncertainty_m": 20.0,
+    "min_n_te_photons": 50,
+    "strong_beams_only": true,
+    "require_layer_flag_zero": false,
+    "max_abs_error_m": null
+  }
+}

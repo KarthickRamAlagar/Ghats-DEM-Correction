@@ -1,4 +1,4 @@
-"""STAGE 03 - Check the CartoDEM files you downloaded by hand (Bhuvan / Bhoonidhi) against the tiles the Ghats need.
+"""STAGE 03 - Check the CartoDEM files you downloaded by hand (Bhuvan / Bhoonidhi) against the tiles Tamil Nadu needs.
 
     uv run python etl/03_index_cartodem.py --checklist   # BEFORE downloading: writes the list of tiles to fetch
     uv run python etl/03_index_cartodem.py               # AFTER downloading: indexes files, reports gaps

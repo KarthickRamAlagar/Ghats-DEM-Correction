@@ -10,8 +10,8 @@ from ghats_dem.regions import all_tiles, build_regions, tiles_by_region
 
 
 def add_tile_args(p: argparse.ArgumentParser) -> argparse.ArgumentParser:
-    p.add_argument("--region", choices=["western_ghats", "eastern_ghats", "both"], default="both",
-                   help="which range to process (default both)")
+    p.add_argument("--region", choices=["all", *build_regions()], default="all",
+                   help="which region to process (default all; the project now has one region, tamil_nadu)")
     p.add_argument("--tile", action="append", help="process only this tile id, e.g. N11E076 (repeatable)")
     p.add_argument("--limit", type=int, default=None, help="process only the first N tiles (use 1 to time a single tile)")
     p.add_argument("--workers", type=int, default=1, help="parallel tiles (network-bound steps only; default 1)")
@@ -23,7 +23,7 @@ def select_tiles(args) -> list[str]:
     regions = build_regions()
     if args.tile:
         return list(dict.fromkeys(args.tile))
-    if args.region == "both":
+    if args.region in ("all", "both"):
         tiles = all_tiles(regions)
     else:
         tiles = tiles_by_region(regions)[args.region]

@@ -1,0 +1,110 @@
+# External (non-satellite-DEM) datasets for the hazard / exposure engines. Everything tunable is here.
+# Boxes are W S E N in degrees. "auto" = bounding box of the study region, Tamil Nadu (plus margin_deg), computed from regions.yaml.
+
+region_box: auto
+margin_deg: 0.25
+
+# Used by the check script and later engines (the ADM1/ADM2 files cover all of India).
+states_of_interest: [Tamil Nadu]
+
+boundaries:
+  iso: IND
+  levels: [ADM1, ADM2]            # state and district
+  api: https://www.geoboundaries.org/api/current/gbOpen/{iso}/{level}/
+
+population:                        # WorldPop India 2020, constrained, 100 m, about 0.5-0.8 GB
+  url: https://data.worldpop.org/GIS/Population/Global_2000_2020_Constrained/2020/BSGM/IND/ind_ppp_2020_constrained.tif
+  dest: population/worldpop/ind_ppp_2020_constrained.tif
+
+buildings:                         # VIDA merged Google + Microsoft footprints, read remotely, only pieces that touch Tamil Nadu
+  url: https://data.source.coop/vida/google-microsoft-open-buildings/geoparquet/by_country/country_iso={iso}/{iso}.parquet
+  iso: IND
+  piece_deg: 0.25
+
+worldcover:                        # raw 10 m class map (stage 04 also derives per-cell fractions as model features)
+  year: 2021
+  version: v200
+  url: https://esa-worldcover.s3.eu-central-1.amazonaws.com/{version}/{year}/map/ESA_WorldCover_10m_{year}_{version}_{tile}_Map.tif
+  # tiles are 3 x 3 degrees named by the south-west corner, e.g. N09E075
+
+osm:                               # Overpass API, pieces that touch Tamil Nadu; slow and polite (free public server)
+  piece_deg: 0.5
+  servers: [https://overpass-api.de/api/interpreter, https://overpass.private.coffee/api/interpreter, https://overpass.kumi.systems/api/interpreter]
+  pause_s: 2
+  tags:
+    highway: "^(motorway|trunk|primary|secondary|tertiary)$"
+    waterway: "^(river|canal|stream)$"
+    amenity: "^(hospital|clinic|school|college|university|shelter)$"
+    bridge: "yes"
+
+chirps:                            # daily rainfall, CHIRPS v3.0 final (satellite-only), 0.05 deg; v2.0 is no longer on the server
+  base: https://data.chc.ucsb.edu/products/CHIRPS/v3.0/daily/final/sat
+  years: [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  months: [6, 7, 8, 9, 10, 11, 12]   # south-west monsoon plus the north-east monsoon that rains on Tamil Nadu and Andhra Pradesh
+  workers: 4
+  # 2007-2016 is deliberate: the NASA landslide catalogue ends in 2016, so rain triggers can only be tested on those years.
+
+gfm:                               # Copernicus Global Flood Monitoring through the EODC STAC catalogue (no login), 2018 onward
+  stac_url: https://stac.eodc.eu/api/v1
+  collection: GFM
+  start: "2019-06-01"
+  end: "2025-12-31"
+  months: [6, 7, 8, 9, 10, 11, 12]
+  layers: [ensemble_flood_extent, exclusion_mask, advisory_flags]
+  workers: 4
+  # River-flood focus boxes inside Tamil Nadu (floods: Chennai 2015/2021/2023, Cuddalore 2015, Cauvery delta 2020-21, Tirunelveli-Thoothukudi Dec 2023).
+  # Editable. A whole-state fetch would be several times larger.
+  focus_boxes:
+    chennai_coast:          [79.9, 12.5, 80.4, 13.6]     # Adyar, Cooum, Kosasthalaiyar, Pulicat
+    cuddalore_ponnaiyar:    [79.4, 11.5, 80.0, 12.3]     # Ponnaiyar, Gadilam, Vellar
+    cauvery_delta:          [78.8, 10.4, 79.9, 11.4]     # Thanjavur, Tiruvarur, Nagapattinam
+    tamirabarani_south:     [77.4, 8.4, 78.4, 9.2]       # Tirunelveli, Thoothukudi (Dec 2023)
+
+glofas:                            # GloFAS river discharge via the Copernicus Early Warning Data Store (needs CDSAPI_KEY + accepting the licence once)
+  server: https://ewds.climate.copernicus.eu/api
+  years: [2005, 2025]
+  months: [6, 7, 8, 9, 10, 11, 12]
+  last_consolidated_year: 2024
+
+landslides:
+  glc_url: https://data.nasa.gov/docs/legacy/Global_Landslide_Catalog_Export/Global_Landslide_Catalog_Export_rows.csv
+  coolr_candidates:                # tried in this order; the first that answers is used
+    - https://gis.earthdata.nasa.gov/gis05/rest/services/Landslides/COOLR_Events_Points/FeatureServer
+    - https://gis.earthdata.nasa.gov/gis05/rest/services/Landslides/COOLR_Events_Points/MapServer
+    - https://maps.nccs.nasa.gov/mapping/rest/services/COOLR/COOLR_Events_Point/FeatureServer
+  manual_file: landslides/glc/Global_Landslide_Catalog_Export_rows.csv   # fallback: save a CSV here (Landslide Viewer download, or the Kaggle copy)
+
+apy:                               # district crop Area-Production-Yield, India Data Portal (CKAN)
+  base: https://ckandev.indiadataportal.com
+  resource: f980409d-49a2-42ae-9eb0-182365005c04
+
+health:                            # NIN health facilities, data.gov.in; needs your free key in DATA_GOV_IN_KEY
+  resource: 0dfebd78-bac4-44be-9291-025a983323f4
+
+water_scarcity:                    # Chennai water scarcity: lake levels, groundwater depth, daily reservoir bulletins. URLs are NOT verified from the build machine: run with --dry-run first
+  opencity_base: https://data.opencity.in
+  opencity_dataset: chennai-lake-leves-since-2003          # six lakes, level on the 1st of each month, mcft, public domain
+  groundwater_ckan_base: https://ckandev.indiadataportal.com
+  groundwater_dataset: 8ff1419c-89d0-4be0-bf2a-25d2822b8006   # CGWB changes in depth to water level
+  tnsmart_base: https://beta-tnsmart.rimes.int/DATA/Rainfall/daily_reservoir
+  tnsmart_start: "2024-01-01"                              # daily PDF bulletins; the file-name pattern changed once, both are tried
+  cgwb_bulletin_base: https://gwdata.cgwb.gov.in/download/Bulletin
+  cgwb_bulletin_start: "2023-01"                           # monthly Tamil Nadu water-level bulletins (PDF)
+  cgwb_yearbooks:
+    - https://gwdata.cgwb.gov.in/download/Yearbook/Tamilnadu%20%26%20Puducherry_GWYB%202023-24.pdf
+  workers: 4
+
+nasa_power:                        # NASA POWER daily weather at a coarse point grid (no login). Context for rain/flood/scarcity, not used by the DEM correction.
+  api: https://power.larc.nasa.gov/api/temporal/daily/point
+  community: AG
+  parameters: [T2M, T2M_MAX, T2M_MIN, RH2M, WS2M, ALLSKY_SFC_SW_DWN, PRECTOTCORR]
+  start_year: 2007
+  grid_deg: 1.0                    # one point per degree inside Tamil Nadu (plus the coast margin)
+  workers: 3
+
+canopy_eth:                        # ETH Lang 2023 canopy height, 10 m, year 2020, 3-degree tiles (about 0.1-0.4 GB each)
+  url: https://libdrive.ethz.ch/index.php/s/cO8or7iOe5dT2Rt/download?path=%2F3deg_cogs&files=ETH_GlobalCanopyHeight_10m_2020_{tile}_Map.tif
+
+manual:                            # cannot be automated: put the files here by hand (see README section 6)
+  - {name: "MHA SDRF/NDRF relief norms (PDF)",                  dir: external/costs_norms,   pattern: "*.pdf"}
+  - {name: "CartoDEM tiles (Bhuvan/Bhoonidhi)",                 dir: raw/cartodem/tiles,       pattern: "*.tif"}

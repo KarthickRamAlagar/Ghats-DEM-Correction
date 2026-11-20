@@ -105,7 +105,7 @@ def test_datum_modes():
 
 def test_assemble_golden_assigns_region_and_drops_missing_dem():
     t = config.TARGET_COLUMN
-    a = pd.DataFrame({"longitude": [77.5, 80.0], "latitude": [8.15, 26.0], "raw_z": [10.0, 90.0], t: [1.0, 2.0]})
-    b = pd.DataFrame({"longitude": [86.3], "latitude": [21.7], "raw_z": [np.nan], t: [np.nan]})
+    a = pd.DataFrame({"longitude": [78.12, 80.0], "latitude": [9.92, 26.0], "raw_z": [10.0, 90.0], t: [1.0, 2.0]})      # Madurai; Gangetic plain
+    b = pd.DataFrame({"longitude": [78.5], "latitude": [10.5], "raw_z": [np.nan], t: [np.nan]})                            # inside Tamil Nadu but no DEM value
     g = M.assemble_golden([a, b])
-    assert list(g["region"]) == ["western_ghats"]                    # plains point outside corridors, NaN-DEM point dropped
+    assert list(g["region"]) == ["tamil_nadu"]                       # point outside Tamil Nadu and NaN-DEM point dropped

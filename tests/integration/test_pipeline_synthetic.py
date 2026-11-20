@@ -59,9 +59,9 @@ def test_stages_02_to_07_on_synthetic_tile(tmp_path):
     g = pd.read_parquet(data / "final" / "golden_dataset.parquet")
     sp = pd.read_parquet(data / "final" / "split_manifest.parquet")
     from ghats_dem.regions import assign_region
-    inside = (assign_region(lon, lat) != "").sum()               # points outside both corridors must be dropped, nothing else
+    inside = (assign_region(lon, lat) != "").sum()               # points outside Tamil Nadu must be dropped, nothing else
     assert len(g) == inside < 3000 and len(sp) == len(g)
-    assert set(g["region"]) == {"western_ghats", "eastern_ghats"}   # the Nilgiri area belongs to both corridors; nearest crest line decides
+    assert set(g["region"]) == {"tamil_nadu"}                       # this tile is cut by the Kerala/Karnataka border, so only part of it is inside
     t = g["elevation_error_signed"]
     assert abs(t.median() - 4.0) < 0.3 and (t - 4.0).abs().quantile(0.9) < 1.5                           # the planted +4 m error is recovered
     assert g["slope_deg"].between(0, 90).all() and g["raw_z"].between(500, 1700).all()

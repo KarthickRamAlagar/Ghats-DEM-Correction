@@ -32,7 +32,22 @@ fetch-icesat2:    ## hours; resumable
 etl:              ## stages 02-07 (after fetching and CartoDEM are in place)
 	$(PY) scripts/run_pipeline.py --from 02 --to 07
 
+external-dry:     ## count what every external fetcher would download (no downloads)
+	$(PY) etl/external/run_external.py --dry-run
+
+external:         ## all external datasets (hours; heavy ones: 12 buildings, 14 osm, 16 gfm; use --skip to leave some out)
+	$(PY) etl/external/run_external.py
+
+fetch-all:        ## start every download in parallel (resumable); see scripts/fetch_all.py
+	$(PY) scripts/fetch_all.py
+
+progress:         ## download progress, speed and time left (watch: uv run python scripts/progress.py --watch 60)
+	$(PY) scripts/progress.py
+
+external-check:   ## inventory of data/external, lists what is missing
+	$(PY) etl/external/21_check_external.py
+
 eda:
 	$(PY) eda/run_all.py
 
-.PHONY: setup preflight test test-all smoke-test atl08-fields checklist fetch-icesat2 etl eda
+.PHONY: fetch-all progress external-dry external external-check setup preflight test test-all smoke-test atl08-fields checklist fetch-icesat2 etl eda

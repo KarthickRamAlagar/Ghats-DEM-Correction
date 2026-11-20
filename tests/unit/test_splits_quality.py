@@ -9,10 +9,10 @@ from ghats_dem.processing import quality as Q
 
 def _df(n=4000, seed=0):
     rng = np.random.default_rng(seed)
-    # western points along the corridor 77.0-77.5 E, 8-21 N
-    lat = rng.uniform(8.0, 21.0, n); lon = rng.uniform(73.5, 77.5, n)
-    return pd.DataFrame({"latitude": lat, "longitude": lon, "region": "western_ghats",
-                         "slope_deg": rng.gamma(2.0, 4.0, n) + 2 * (lat > 18)})
+    # points over Tamil Nadu's latitude range
+    lat = rng.uniform(8.1, 13.5, n); lon = rng.uniform(77.0, 80.0, n)
+    return pd.DataFrame({"latitude": lat, "longitude": lon, "region": "tamil_nadu",
+                         "slope_deg": rng.gamma(2.0, 4.0, n) + 2 * (lat > 12)})
 
 
 def test_lat_strips_cover_range_and_are_ordered():
@@ -45,7 +45,7 @@ def test_make_splits_and_masks_have_no_leakage():
     fz = int(sp["frozen_strip_of_region"].iloc[0])
     assert sp.loc[sp["is_frozen"], "strip_id"].eq(fz).all()
     test_strip = 0 if fz != 0 else 1
-    train, test = S.cv_masks(df, sp, "western_ghats", test_strip, buffer_km=5.0)
+    train, test = S.cv_masks(df, sp, "tamil_nadu", test_strip, buffer_km=5.0)
     assert train.any() and test.any() and not (train & test).any()
     assert not train[sp["is_frozen"].to_numpy()].any() and not test[sp["is_frozen"].to_numpy()].any()
     # buffer guarantee: nearest train point to any test point is farther than 5 km
@@ -57,11 +57,11 @@ def test_make_splits_and_masks_have_no_leakage():
 
 def test_frozen_and_cross_region_masks():
     df = _df(); sp = S.make_splits(df)
-    tr, te = S.frozen_masks(df, sp, "western_ghats", 5.0)
+    tr, te = S.frozen_masks(df, sp, "tamil_nadu", 5.0)
     assert te.sum() == sp["is_frozen"].sum() and not (tr & te).any()
-    df2 = pd.concat([df, df.assign(region="eastern_ghats")], ignore_index=True)
+    df2 = pd.concat([df, df.assign(region="other_region")], ignore_index=True)
     sp2 = S.make_splits(df2)
-    a, b = S.cross_region_masks(sp2, "western_ghats", "eastern_ghats")
+    a, b = S.cross_region_masks(sp2, "tamil_nadu", "other_region")
     assert not (a & b).any() and a.any() and b.any()
 
 
@@ -97,7 +97,7 @@ def test_audit_and_outlier_flag_and_datum_check():
     t = config.TARGET_COLUMN
     rng = np.random.default_rng(3)
     df = pd.DataFrame({t: np.r_[rng.normal(0, 4, 500), [400.0]], "h_te_uncertainty": rng.uniform(0, 15, 501),
-                       "tile_id": ["N11E076"] * 501, "region": "western_ghats", "source_year": 2022})
+                       "tile_id": ["N11E076"] * 501, "region": "tamil_nadu", "source_year": 2022})
     assert Q.flag_gross_outliers(df).iloc[-1] and Q.flag_gross_outliers(df).sum() <= 10
     rep = Q.audit_dataset(df)
     assert rep["rows"] == 501 and rep["target"]["le90_empirical"] > 0 and rep["uncertainty_tiers"]

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 import pytest
 import rasterio
@@ -7,30 +9,45 @@ from ghats_dem import regions as R
 from tests.conftest import small_grid
 
 
-def test_tile_counts_and_union():
+
+def test_study_region_is_tamil_nadu_only():
     regs = R.build_regions()
+    assert list(regs) == ["tamil_nadu"]
+    tiles = R.all_tiles(regs)
+    assert 18 <= len(tiles) <= 24                                  # measured: 20 one-degree tiles
+    w, s, e, n = regs["tamil_nadu"].bounds
+    assert 76.0 < w < 76.4 and 79.9 < e < 80.6 and 7.9 < s < 8.2 and 13.4 < n < 13.8
+
+
+def test_tamil_nadu_inside_and_outside_points():
+    regs = R.build_regions()
+    ok = R.assign_region([78.12, 80.27, 76.73, 77.55], [9.92, 13.08, 11.41, 8.18], regs)     # Madurai, Chennai, Nilgiris, near Kanyakumari
+    assert list(ok) == ["tamil_nadu"] * 4
+    out = R.assign_region([77.6, 75.0, 80.0, 85.0], [12.97, 12.0, 9.0, 20.0], regs)          # Bengaluru, Karnataka coast, sea off Rameswaram, Odisha
+    assert list(out) == [""] * 4
+
+
+def test_boundary_name_match_ignores_accents_and_missing_file_falls_back(tmp_path, caplog):
+    assert R._plain("Tamil Nādu") == R._plain("tamil nadu")
+    cfg = {"regions": {"x": {"buffer_deg": 0.0, "strips": 5, "boundary": {"geojson": str(tmp_path / "none.geojson"), "property": "shapeName",
+           "value": "Tamil Nadu", "fallback_box": [76.0, 8.0, 80.0, 13.0]}}}}
+    R._boundary_polygon.cache_clear()
+    regs = R.build_regions(cfg)
+    assert regs["x"].bounds == (76.0, 8.0, 80.0, 13.0)
+
+
+CORRIDORS = {"regions": {
+    "west": {"buffer_deg": 0.3, "strips": 5, "centerlines": [{"points": [[76.0, 9.0], [76.5, 11.0]]}]},
+    "east": {"buffer_deg": 0.3, "strips": 5, "centerlines": [{"points": [[77.0, 9.0], [76.6, 11.0]]}]}}}      # generic corridor mode, two small test lines
+
+
+def test_corridor_mode_tiles_and_overlap_go_to_nearer_line():
+    regs = R.build_regions(CORRIDORS)
     by = R.tiles_by_region(regs)
-    assert 35 <= len(by["western_ghats"]) <= 45
-    assert 45 <= len(by["eastern_ghats"]) <= 58
     union = R.all_tiles(regs)
-    assert len(union) == len(set(union)) < len(by["western_ghats"]) + len(by["eastern_ghats"])  # shared tiles counted once
-
-
-def test_end_points_are_inside_the_right_corridor():
-    regs = R.build_regions()
-    # Kanyakumari tip is Western Ghats; Similipal is Eastern Ghats; mid-Karnataka coast far from both is outside
-    assert R.assign_region([77.5], [8.15], regs)[0] == "western_ghats"
-    assert R.assign_region([86.3], [21.7], regs)[0] == "eastern_ghats"
-    assert R.assign_region([80.0], [26.0], regs)[0] == ""       # Gangetic plains: not Ghats
-    assert R.assign_region([66.0], [15.0], regs)[0] == ""
-
-
-def test_overlap_goes_to_nearer_crest_line():
-    regs = R.build_regions()
-    near_wg = R.assign_region([76.73], [11.45], regs)[0]          # on the Nilgiri crest
-    assert near_wg in ("western_ghats", "eastern_ghats")
-    # a point sitting exactly on the Western crest must be Western even if inside the Eastern buffer
-    assert R.assign_region([76.73], [11.40], regs)[0] == "western_ghats"
+    assert len(union) == len(set(union)) < len(by["west"]) + len(by["east"])          # shared tiles counted once
+    assert R.assign_region([76.0], [9.0], regs)[0] == "west" and R.assign_region([77.0], [9.0], regs)[0] == "east"
+    assert R.assign_region([70.0], [20.0], regs)[0] == ""
 
 
 def test_tile_grid_geometry_and_alignment():

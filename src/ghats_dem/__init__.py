@@ -1,3 +1,3 @@
-"""Physics-based mathematical correction of CartoDEM over the Western and Eastern Ghats."""
+"""Physics-based mathematical correction of CartoDEM over Tamil Nadu."""
 
 __version__ = "0.1.0"

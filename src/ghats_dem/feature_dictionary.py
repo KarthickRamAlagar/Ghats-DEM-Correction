@@ -27,7 +27,7 @@ DESCRIPTIONS: dict[str, tuple[str, str, str]] = {  # column: (unit, source, mean
     "n_te_photons": ("count", "ICESat-2 ATL08", "Terrain photons in the segment."),
     "beam_strength": ("-", "ICESat-2 ATL08", "strong (spots 1,3,5) or weak."),
     "s2_nobs": ("count", "Sentinel-2", "Cloud-free observations behind each composite pixel."),
-    "region": ("-", "derived", "western_ghats or eastern_ghats (nearest crest line decides in the overlap)."),
+    "region": ("-", "derived", "Region key from config/regions.yaml (now one region: tamil_nadu)."),
     "tile_id": ("-", "derived", "1-degree tile, named by its south-west corner, e.g. N11E076."),
 }
 PREFIXES = {"wc_": ("fraction/class", "ESA WorldCover 2021", "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class)."),

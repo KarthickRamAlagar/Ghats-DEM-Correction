@@ -8,8 +8,8 @@ from ghats_dem.io_utils import get_logger, write_json
 from ghats_dem.processing.features import GROUPS
 
 TARGET = config.TARGET_COLUMN
-REGIONS = ["western_ghats", "eastern_ghats"]
-LABELS = {"all": None, "western_ghats": "western_ghats", "eastern_ghats": "eastern_ghats"}
+REGIONS = list(config.load_regions_cfg()["regions"])
+LABELS = {"all": None, **{r: r for r in REGIONS}}
 
 
 def load_golden(drop_outliers: bool = False) -> pd.DataFrame:

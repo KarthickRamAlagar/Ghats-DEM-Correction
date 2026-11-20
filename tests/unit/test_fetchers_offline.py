@@ -164,8 +164,8 @@ def test_cartodem_index_coverage_checklist_and_read(tmp_path, monkeypatch):
     assert rep["coverage"]["N11E076"] == pytest.approx(1.0, abs=1e-3)
     assert rep["coverage"]["N11E077"] == pytest.approx(0.25, abs=1e-3)
     assert rep["missing"] == ["N11E078"] and rep["partial"] == ["N11E077"] and rep["unreadable"] == ["broken.tif"]
-    csv_path = CD.write_checklist(["N11E076"], {"western_ghats": ["N11E076"]}, tmp_path / "list.csv")
-    assert "N11E076,11.5,76.5,western_ghats" in csv_path.read_text()
+    csv_path = CD.write_checklist(["N11E076"], {"tamil_nadu": ["N11E076"]}, tmp_path / "list.csv")
+    assert "N11E076,11.5,76.5,tamil_nadu" in csv_path.read_text()
     # reading a small window straight from the file
     g = small_grid("N11E076", halo=2)
     dem = CD.read_dem_tile(g, entries)
