@@ -1,0 +1,193 @@
+{
+  "reference": "ICESat-2 ATL08 terrain height (elevation_ref)",
+  "n_common": 796705,
+  "n_gross_outliers_removed": 60151,
+  "maps": [
+    {
+      "key": "raw_z",
+      "label": "CartoDEM (ellipsoidal)",
+      "coverage_pct": 100.0,
+      "bias_median": -1.5,
+      "tilt_m": 2.54,
+      "rmse_offset": 1.573,
+      "nmad_offset": 1.293,
+      "rmse_plane": 1.484,
+      "nmad_plane": 1.244,
+      "le90_plane": 2.235
+    },
+    {
+      "key": "cop_z",
+      "label": "Copernicus GLO-30",
+      "coverage_pct": 100.0,
+      "bias_median": -94.59,
+      "tilt_m": 10.47,
+      "rmse_offset": 2.375,
+      "nmad_offset": 2.808,
+      "rmse_plane": 1.145,
+      "nmad_plane": 0.875,
+      "le90_plane": 1.69
+    },
+    {
+      "key": "aw_z",
+      "label": "AW3D30",
+      "coverage_pct": 100.0,
+      "bias_median": -95.03,
+      "tilt_m": 11.0,
+      "rmse_offset": 2.811,
+      "nmad_offset": 3.189,
+      "rmse_plane": 1.395,
+      "nmad_plane": 1.24,
+      "le90_plane": 2.185
+    },
+    {
+      "key": "nasa_z",
+      "label": "NASADEM",
+      "coverage_pct": 100.0,
+      "bias_median": -92.5,
+      "tilt_m": 9.89,
+      "rmse_offset": 2.586,
+      "nmad_offset": 2.623,
+      "rmse_plane": 1.619,
+      "nmad_plane": 1.546,
+      "le90_plane": 2.612
+    }
+  ],
+  "best_map": "cop_z",
+  "by_tree_cover": [
+    {
+      "band": "Open land (under 10% trees)",
+      "n": 693029,
+      "maps": {
+        "raw_z": {
+          "rmse_plane": 1.468,
+          "nmad_plane": 1.226
+        },
+        "cop_z": {
+          "rmse_plane": 1.038,
+          "nmad_plane": 0.824
+        },
+        "aw_z": {
+          "rmse_plane": 1.38,
+          "nmad_plane": 1.235
+        },
+        "nasa_z": {
+          "rmse_plane": 1.605,
+          "nmad_plane": 1.534
+        }
+      }
+    },
+    {
+      "band": "Mixed (10-50% trees)",
+      "n": 41449,
+      "maps": {
+        "raw_z": {
+          "rmse_plane": 1.429,
+          "nmad_plane": 1.288
+        },
+        "cop_z": {
+          "rmse_plane": 1.189,
+          "nmad_plane": 0.995
+        },
+        "aw_z": {
+          "rmse_plane": 1.349,
+          "nmad_plane": 1.223
+        },
+        "nasa_z": {
+          "rmse_plane": 1.65,
+          "nmad_plane": 1.571
+        }
+      }
+    },
+    {
+      "band": "Forest (50% trees or more)",
+      "n": 62227,
+      "maps": {
+        "raw_z": {
+          "rmse_plane": 1.647,
+          "nmad_plane": 1.427
+        },
+        "cop_z": {
+          "rmse_plane": 1.644,
+          "nmad_plane": 1.25
+        },
+        "aw_z": {
+          "rmse_plane": 1.51,
+          "nmad_plane": 1.289
+        },
+        "nasa_z": {
+          "rmse_plane": 1.71,
+          "nmad_plane": 1.619
+        }
+      }
+    }
+  ],
+  "by_slope": [
+    {
+      "band": "Flat (under 5 deg)",
+      "n": 779481,
+      "maps": {
+        "raw_z": {
+          "rmse_plane": 1.402,
+          "nmad_plane": 1.223
+        },
+        "cop_z": {
+          "rmse_plane": 1.128,
+          "nmad_plane": 0.86
+        },
+        "aw_z": {
+          "rmse_plane": 1.371,
+          "nmad_plane": 1.222
+        },
+        "nasa_z": {
+          "rmse_plane": 1.62,
+          "nmad_plane": 1.554
+        }
+      }
+    },
+    {
+      "band": "Rolling (5-15 deg)",
+      "n": 8482,
+      "maps": {
+        "raw_z": {
+          "rmse_plane": 2.864,
+          "nmad_plane": 3.051
+        },
+        "cop_z": {
+          "rmse_plane": 1.883,
+          "nmad_plane": 1.458
+        },
+        "aw_z": {
+          "rmse_plane": 1.959,
+          "nmad_plane": 1.793
+        },
+        "nasa_z": {
+          "rmse_plane": 1.891,
+          "nmad_plane": 1.351
+        }
+      }
+    },
+    {
+      "band": "Steep (15 deg or more)",
+      "n": 538,
+      "maps": {
+        "raw_z": {
+          "rmse_plane": 3.583,
+          "nmad_plane": 4.105
+        },
+        "cop_z": {
+          "rmse_plane": 2.639,
+          "nmad_plane": 1.741
+        },
+        "aw_z": {
+          "rmse_plane": 2.07,
+          "nmad_plane": 1.923
+        },
+        "nasa_z": {
+          "rmse_plane": 2.132,
+          "nmad_plane": 1.491
+        }
+      }
+    }
+  ],
+  "note": "error = reference minus map, on the same points for every map, flagged gross outliers removed (as in the Evaluation page). Two things are removed before the spread is measured: the median offset, and a flat tilt plane (the geoid-based maps differ from the ellipsoid-based laser reference by about 90 m, and that gap changes slowly across the state). RMSE, NMAD and LE90 are what remains. Lower is better."
+}

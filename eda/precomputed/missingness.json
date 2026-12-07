@@ -1,0 +1,374 @@
+{
+  "all": [
+    {
+      "feature": "h_canopy",
+      "missing_fraction": 0.5470685856199875
+    },
+    {
+      "feature": "band_B02",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B03",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B04",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B08",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B11",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B12",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndvi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndwi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndmi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "evi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "bsi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndvi_mean_3x3",
+      "missing_fraction": 0.1672276321809032
+    },
+    {
+      "feature": "ndvi_std_3x3",
+      "missing_fraction": 0.1672276321809032
+    },
+    {
+      "feature": "canopy_h",
+      "missing_fraction": 0.11933977237715555
+    },
+    {
+      "feature": "vv_vh_ratio",
+      "missing_fraction": 0.10453798537910687
+    },
+    {
+      "feature": "vh",
+      "missing_fraction": 0.10400230610510984
+    },
+    {
+      "feature": "grad_east",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "grad_north",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "slope_deg",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "tan_slope",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "aspect_sin",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "aspect_cos",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "profile_curvature",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "plan_curvature",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "tri",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "slope_mean_5x5",
+      "missing_fraction": 0.01172892528032715
+    },
+    {
+      "feature": "slope_std_5x5",
+      "missing_fraction": 0.01172892528032715
+    },
+    {
+      "feature": "tpi_15",
+      "missing_fraction": 0.004908642759110049
+    },
+    {
+      "feature": "vv",
+      "missing_fraction": 0.003764926662122924
+    },
+    {
+      "feature": "tpi_5",
+      "missing_fraction": 0.002360956800209137
+    },
+    {
+      "feature": "elev_mean_3x3",
+      "missing_fraction": 0.0013176076260188409
+    },
+    {
+      "feature": "elev_std_3x3",
+      "missing_fraction": 0.0013176076260188409
+    },
+    {
+      "feature": "raw_z",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "relief_5x5",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "relief_15x15",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "s2_nobs",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_tree_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_shrub_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_grass_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_crop_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_built_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_water_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_class",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "cop_z",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "cop_minus_carto",
+      "missing_fraction": 0.0
+    }
+  ],
+  "tamil_nadu": [
+    {
+      "feature": "h_canopy",
+      "missing_fraction": 0.5470685856199875
+    },
+    {
+      "feature": "band_B02",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B03",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B04",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B08",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B11",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "band_B12",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndvi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndwi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndmi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "evi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "bsi",
+      "missing_fraction": 0.1682604778399171
+    },
+    {
+      "feature": "ndvi_mean_3x3",
+      "missing_fraction": 0.1672276321809032
+    },
+    {
+      "feature": "ndvi_std_3x3",
+      "missing_fraction": 0.1672276321809032
+    },
+    {
+      "feature": "canopy_h",
+      "missing_fraction": 0.11933977237715555
+    },
+    {
+      "feature": "vv_vh_ratio",
+      "missing_fraction": 0.10453798537910687
+    },
+    {
+      "feature": "vh",
+      "missing_fraction": 0.10400230610510984
+    },
+    {
+      "feature": "grad_east",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "grad_north",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "slope_deg",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "tan_slope",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "aspect_sin",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "aspect_cos",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "profile_curvature",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "plan_curvature",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "tri",
+      "missing_fraction": 0.011867805092104158
+    },
+    {
+      "feature": "slope_mean_5x5",
+      "missing_fraction": 0.01172892528032715
+    },
+    {
+      "feature": "slope_std_5x5",
+      "missing_fraction": 0.01172892528032715
+    },
+    {
+      "feature": "tpi_15",
+      "missing_fraction": 0.004908642759110049
+    },
+    {
+      "feature": "vv",
+      "missing_fraction": 0.003764926662122924
+    },
+    {
+      "feature": "tpi_5",
+      "missing_fraction": 0.002360956800209137
+    },
+    {
+      "feature": "elev_mean_3x3",
+      "missing_fraction": 0.0013176076260188409
+    },
+    {
+      "feature": "elev_std_3x3",
+      "missing_fraction": 0.0013176076260188409
+    },
+    {
+      "feature": "raw_z",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "relief_5x5",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "relief_15x15",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "s2_nobs",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_tree_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_shrub_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_grass_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_crop_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_built_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_water_frac",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "wc_class",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "cop_z",
+      "missing_fraction": 0.0
+    },
+    {
+      "feature": "cop_minus_carto",
+      "missing_fraction": 0.0
+    }
+  ]
+}

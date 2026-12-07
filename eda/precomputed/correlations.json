@@ -1,0 +1,1182 @@
+{
+  "features": [
+    "raw_z",
+    "grad_east",
+    "grad_north",
+    "slope_deg",
+    "tan_slope",
+    "aspect_sin",
+    "aspect_cos",
+    "profile_curvature",
+    "plan_curvature",
+    "tri",
+    "tpi_5",
+    "tpi_15",
+    "relief_5x5",
+    "relief_15x15",
+    "elev_mean_3x3",
+    "elev_std_3x3",
+    "slope_mean_5x5",
+    "slope_std_5x5",
+    "band_B02",
+    "band_B03",
+    "band_B04",
+    "band_B08",
+    "band_B11",
+    "band_B12",
+    "ndvi",
+    "ndwi",
+    "ndmi",
+    "evi",
+    "bsi",
+    "ndvi_mean_3x3",
+    "ndvi_std_3x3",
+    "s2_nobs",
+    "wc_tree_frac",
+    "wc_shrub_frac",
+    "wc_grass_frac",
+    "wc_crop_frac",
+    "wc_built_frac",
+    "wc_water_frac",
+    "wc_class",
+    "cop_z",
+    "cop_minus_carto",
+    "vv",
+    "vh",
+    "vv_vh_ratio",
+    "canopy_h",
+    "h_canopy"
+  ],
+  "groups": {
+    "raw_z": "CartoDEM",
+    "grad_east": "CartoDEM",
+    "grad_north": "CartoDEM",
+    "slope_deg": "CartoDEM",
+    "tan_slope": "CartoDEM",
+    "aspect_sin": "CartoDEM",
+    "aspect_cos": "CartoDEM",
+    "profile_curvature": "CartoDEM",
+    "plan_curvature": "CartoDEM",
+    "tri": "CartoDEM",
+    "tpi_5": "CartoDEM",
+    "tpi_15": "CartoDEM",
+    "relief_5x5": "",
+    "relief_15x15": "",
+    "elev_mean_3x3": "",
+    "elev_std_3x3": "",
+    "slope_mean_5x5": "",
+    "slope_std_5x5": "",
+    "band_B02": "",
+    "band_B03": "",
+    "band_B04": "",
+    "band_B08": "",
+    "band_B11": "",
+    "band_B12": "",
+    "ndvi": "Sentinel-2",
+    "ndwi": "",
+    "ndmi": "",
+    "evi": "",
+    "bsi": "",
+    "ndvi_mean_3x3": "",
+    "ndvi_std_3x3": "",
+    "s2_nobs": "Sentinel-2",
+    "wc_tree_frac": "ESA WorldCover 2021",
+    "wc_shrub_frac": "ESA WorldCover 2021",
+    "wc_grass_frac": "ESA WorldCover 2021",
+    "wc_crop_frac": "ESA WorldCover 2021",
+    "wc_built_frac": "ESA WorldCover 2021",
+    "wc_water_frac": "ESA WorldCover 2021",
+    "wc_class": "ESA WorldCover 2021",
+    "cop_z": "Copernicus DEM GLO-30",
+    "cop_minus_carto": "derived",
+    "vv": "",
+    "vh": "",
+    "vv_vh_ratio": "",
+    "canopy_h": "user-supplied raster",
+    "h_canopy": "ICESat-2 ATL08"
+  },
+  "all": {
+    "target_correlation": [
+      {
+        "feature": "cop_minus_carto",
+        "n": 200000,
+        "pearson": 0.41290550498678086,
+        "spearman": 0.3394272323873417
+      },
+      {
+        "feature": "tpi_5",
+        "n": 199565,
+        "pearson": -0.0997340137387935,
+        "spearman": -0.18539158741820094
+      },
+      {
+        "feature": "tpi_15",
+        "n": 199192,
+        "pearson": -0.0558443605702508,
+        "spearman": -0.15977693061266404
+      },
+      {
+        "feature": "plan_curvature",
+        "n": 197900,
+        "pearson": 0.12754583280098036,
+        "spearman": 0.14012940468717996
+      },
+      {
+        "feature": "profile_curvature",
+        "n": 197900,
+        "pearson": -0.08916046708015528,
+        "spearman": -0.13211077109163
+      },
+      {
+        "feature": "slope_std_5x5",
+        "n": 197967,
+        "pearson": -0.1564191432949774,
+        "spearman": -0.1023212498569721
+      },
+      {
+        "feature": "tri",
+        "n": 197900,
+        "pearson": -0.1749468031252177,
+        "spearman": -0.10063717010771171
+      },
+      {
+        "feature": "slope_mean_5x5",
+        "n": 197967,
+        "pearson": -0.1691066934359534,
+        "spearman": -0.0985359657857421
+      },
+      {
+        "feature": "raw_z",
+        "n": 200000,
+        "pearson": -0.16374128713402666,
+        "spearman": -0.09217541953390128
+      },
+      {
+        "feature": "elev_mean_3x3",
+        "n": 199751,
+        "pearson": -0.16166362953483926,
+        "spearman": -0.08875016511567677
+      },
+      {
+        "feature": "tan_slope",
+        "n": 197900,
+        "pearson": -0.1627438027228938,
+        "spearman": -0.08691819339454221
+      },
+      {
+        "feature": "slope_deg",
+        "n": 197900,
+        "pearson": -0.1643255973523995,
+        "spearman": -0.0869181933811252
+      },
+      {
+        "feature": "s2_nobs",
+        "n": 200000,
+        "pearson": -0.04552950464404118,
+        "spearman": -0.08656516620064329
+      },
+      {
+        "feature": "elev_std_3x3",
+        "n": 199751,
+        "pearson": -0.12431409167103218,
+        "spearman": -0.0858389889945925
+      },
+      {
+        "feature": "relief_5x5",
+        "n": 200000,
+        "pearson": -0.12610285894815093,
+        "spearman": -0.08394947069041556
+      },
+      {
+        "feature": "cop_z",
+        "n": 200000,
+        "pearson": -0.15831736528929735,
+        "spearman": -0.0808461274030748
+      },
+      {
+        "feature": "relief_15x15",
+        "n": 200000,
+        "pearson": -0.11159072260448138,
+        "spearman": -0.07222684157782523
+      },
+      {
+        "feature": "h_canopy",
+        "n": 96538,
+        "pearson": -0.07745421825930779,
+        "spearman": -0.06522906725840345
+      },
+      {
+        "feature": "vv_vh_ratio",
+        "n": 189783,
+        "pearson": -0.048370277530496275,
+        "spearman": -0.05354081792416641
+      },
+      {
+        "feature": "vv",
+        "n": 199609,
+        "pearson": -0.026182401341735544,
+        "spearman": -0.0487945464376894
+      },
+      {
+        "feature": "canopy_h",
+        "n": 188864,
+        "pearson": -0.070514744814959,
+        "spearman": -0.04526607182055018
+      },
+      {
+        "feature": "wc_built_frac",
+        "n": 200000,
+        "pearson": -0.03215220774347078,
+        "spearman": -0.03576569054544734
+      },
+      {
+        "feature": "wc_tree_frac",
+        "n": 200000,
+        "pearson": -0.05374836978039298,
+        "spearman": -0.03487902515148632
+      },
+      {
+        "feature": "ndmi",
+        "n": 167051,
+        "pearson": -0.012418851350840534,
+        "spearman": -0.033721340297982814
+      },
+      {
+        "feature": "bsi",
+        "n": 167051,
+        "pearson": 0.029962361428446344,
+        "spearman": 0.02679212633263377
+      },
+      {
+        "feature": "wc_shrub_frac",
+        "n": 200000,
+        "pearson": 0.026679160906993484,
+        "spearman": 0.025172035056936774
+      },
+      {
+        "feature": "band_B08",
+        "n": 167051,
+        "pearson": -0.005456229831505171,
+        "spearman": -0.02423604031826598
+      },
+      {
+        "feature": "band_B11",
+        "n": 167051,
+        "pearson": 0.02541270237709343,
+        "spearman": 0.02355157433629445
+      },
+      {
+        "feature": "ndvi_std_3x3",
+        "n": 167254,
+        "pearson": 0.001249781782433824,
+        "spearman": -0.021957056304988645
+      },
+      {
+        "feature": "wc_crop_frac",
+        "n": 200000,
+        "pearson": 0.0319472400717426,
+        "spearman": 0.02135809454935287
+      },
+      {
+        "feature": "ndwi",
+        "n": 167051,
+        "pearson": 0.00017765010038521716,
+        "spearman": 0.02090358916431543
+      },
+      {
+        "feature": "band_B12",
+        "n": 167051,
+        "pearson": 0.026707702030995935,
+        "spearman": 0.019251501645966437
+      },
+      {
+        "feature": "grad_east",
+        "n": 197900,
+        "pearson": 0.011232070057934992,
+        "spearman": 0.018540887731509963
+      },
+      {
+        "feature": "evi",
+        "n": 167051,
+        "pearson": -0.007019024720559169,
+        "spearman": -0.014440617653184204
+      },
+      {
+        "feature": "ndvi_mean_3x3",
+        "n": 167254,
+        "pearson": -0.00678236321727219,
+        "spearman": -0.01350510754771222
+      },
+      {
+        "feature": "ndvi",
+        "n": 167051,
+        "pearson": -0.0020628751222973945,
+        "spearman": -0.012677959363445488
+      },
+      {
+        "feature": "wc_water_frac",
+        "n": 200000,
+        "pearson": -0.028318119558090136,
+        "spearman": -0.01033081945481402
+      },
+      {
+        "feature": "band_B03",
+        "n": 167051,
+        "pearson": 0.0005261858063043649,
+        "spearman": -0.00947967328093472
+      },
+      {
+        "feature": "aspect_cos",
+        "n": 197900,
+        "pearson": -0.01049969696487951,
+        "spearman": -0.00863106114295368
+      },
+      {
+        "feature": "grad_north",
+        "n": 197900,
+        "pearson": 0.01750071432417959,
+        "spearman": 0.007256399030574033
+      },
+      {
+        "feature": "band_B04",
+        "n": 167051,
+        "pearson": 0.007824031097069802,
+        "spearman": -0.0063061704067488055
+      },
+      {
+        "feature": "aspect_sin",
+        "n": 197900,
+        "pearson": -0.00046980178774936996,
+        "spearman": -0.0038267427425571856
+      },
+      {
+        "feature": "vh",
+        "n": 189851,
+        "pearson": 0.001660962987637759,
+        "spearman": -0.002420470798703504
+      },
+      {
+        "feature": "wc_grass_frac",
+        "n": 200000,
+        "pearson": 0.005072746703780488,
+        "spearman": 0.00045409207956122514
+      },
+      {
+        "feature": "wc_class",
+        "n": 200000,
+        "pearson": -0.0022941486884465903,
+        "spearman": 0.00035437086417290913
+      },
+      {
+        "feature": "band_B02",
+        "n": 167051,
+        "pearson": -0.00044741520171051596,
+        "spearman": -7.610731170086981e-05
+      }
+    ],
+    "vif": [
+      {
+        "feature": "raw_z",
+        "vif": 54948708.68265604
+      },
+      {
+        "feature": "cop_z",
+        "vif": 54066250.24370145
+      },
+      {
+        "feature": "vh",
+        "vif": 41515291.902876556
+      },
+      {
+        "feature": "vv",
+        "vif": 30542059.848365825
+      },
+      {
+        "feature": "vv_vh_ratio",
+        "vif": 27942642.12876448
+      },
+      {
+        "feature": "elev_mean_3x3",
+        "vif": 18225510.948432527
+      },
+      {
+        "feature": "cop_minus_carto",
+        "vif": 12275.50127017931
+      },
+      {
+        "feature": "tan_slope",
+        "vif": 2552.671052365059
+      },
+      {
+        "feature": "slope_deg",
+        "vif": 2378.4085814242667
+      },
+      {
+        "feature": "ndvi",
+        "vif": 366.333961086565
+      },
+      {
+        "feature": "band_B04",
+        "vif": 338.02488397982023
+      },
+      {
+        "feature": "elev_std_3x3",
+        "vif": 281.6771821676822
+      },
+      {
+        "feature": "evi",
+        "vif": 225.0728135293472
+      },
+      {
+        "feature": "band_B03",
+        "vif": 161.10445068120026
+      },
+      {
+        "feature": "ndwi",
+        "vif": 134.65396112955762
+      },
+      {
+        "feature": "bsi",
+        "vif": 129.71099724706474
+      },
+      {
+        "feature": "band_B11",
+        "vif": 78.12305218539672
+      },
+      {
+        "feature": "band_B08",
+        "vif": 76.34504959106432
+      },
+      {
+        "feature": "tri",
+        "vif": 72.83323944278385
+      },
+      {
+        "feature": "wc_crop_frac",
+        "vif": 56.97502081544276
+      },
+      {
+        "feature": "wc_tree_frac",
+        "vif": 42.20562466396783
+      },
+      {
+        "feature": "wc_grass_frac",
+        "vif": 37.50535762783246
+      },
+      {
+        "feature": "wc_shrub_frac",
+        "vif": 37.259865016428236
+      },
+      {
+        "feature": "ndmi",
+        "vif": 36.7663573786511
+      },
+      {
+        "feature": "band_B02",
+        "vif": 36.44995003400161
+      },
+      {
+        "feature": "slope_mean_5x5",
+        "vif": 36.446353160661594
+      },
+      {
+        "feature": "band_B12",
+        "vif": 29.923754472690963
+      },
+      {
+        "feature": "relief_5x5",
+        "vif": 27.573689605614472
+      },
+      {
+        "feature": "ndvi_mean_3x3",
+        "vif": 11.501545966783189
+      },
+      {
+        "feature": "tpi_5",
+        "vif": 11.183139060541768
+      },
+      {
+        "feature": "profile_curvature",
+        "vif": 9.192653197467296
+      },
+      {
+        "feature": "wc_class",
+        "vif": 9.074588363911893
+      },
+      {
+        "feature": "plan_curvature",
+        "vif": 7.177131075396564
+      },
+      {
+        "feature": "wc_built_frac",
+        "vif": 6.740909249024846
+      },
+      {
+        "feature": "relief_15x15",
+        "vif": 4.012346146608131
+      },
+      {
+        "feature": "slope_std_5x5",
+        "vif": 3.5309369001633844
+      },
+      {
+        "feature": "tpi_15",
+        "vif": 2.5195192398278072
+      },
+      {
+        "feature": "grad_east",
+        "vif": 1.9196131600293718
+      },
+      {
+        "feature": "aspect_sin",
+        "vif": 1.9027386940889623
+      },
+      {
+        "feature": "canopy_h",
+        "vif": 1.8732217735694987
+      },
+      {
+        "feature": "grad_north",
+        "vif": 1.8391032938412561
+      },
+      {
+        "feature": "aspect_cos",
+        "vif": 1.8140799669963967
+      },
+      {
+        "feature": "wc_water_frac",
+        "vif": 1.4642821303495743
+      },
+      {
+        "feature": "ndvi_std_3x3",
+        "vif": 1.3088321400643625
+      },
+      {
+        "feature": "h_canopy",
+        "vif": 1.0875418164990605
+      },
+      {
+        "feature": "s2_nobs",
+        "vif": 1.0409576049412028
+      }
+    ],
+    "pca": {
+      "explained_ratio": [
+        0.21479214709270875,
+        0.1742870347554696,
+        0.060132464366853336,
+        0.055656767177215065,
+        0.04649844789699731,
+        0.042963065839137046,
+        0.03950961511536719,
+        0.03776191807097314,
+        0.03522228847330802,
+        0.033694295141504266
+      ],
+      "cumulative": [
+        0.21479214709270875,
+        0.38907918184817836,
+        0.4492116462150317,
+        0.5048684133922468,
+        0.5513668612892441,
+        0.5943299271283811,
+        0.6338395422437483,
+        0.6716014603147215,
+        0.7068237487880294,
+        0.7405180439295337
+      ],
+      "components_to_95pct": 22,
+      "loadings_pc1": {
+        "raw_z": 0.1610920938791032,
+        "grad_east": -0.0034881049534145614,
+        "grad_north": 0.00904183531429581,
+        "slope_deg": 0.1455218350501838,
+        "tan_slope": 0.14487529547125003,
+        "aspect_sin": -0.01083791079106297,
+        "aspect_cos": 0.005807346161175803,
+        "profile_curvature": 0.008742994646619621,
+        "plan_curvature": -0.024147598163678417,
+        "tri": 0.1380582763978661,
+        "tpi_5": 0.027242890665089434,
+        "tpi_15": 0.030894180052683094,
+        "relief_5x5": 0.1466599186432508,
+        "relief_15x15": 0.1244621694681586,
+        "elev_mean_3x3": 0.16107819183943858,
+        "elev_std_3x3": 0.1427995551887891,
+        "slope_mean_5x5": 0.1505410158748254,
+        "slope_std_5x5": 0.09896968070494899,
+        "band_B02": 0.2146969023599494,
+        "band_B03": 0.2144874423712266,
+        "band_B04": 0.2646949884067094,
+        "band_B08": -0.05669859237918001,
+        "band_B11": 0.24069237124322737,
+        "band_B12": 0.26042949786812847,
+        "ndvi": -0.2750968383333287,
+        "ndwi": 0.2184346054255042,
+        "ndmi": -0.26115195949290965,
+        "evi": -0.2641741835827974,
+        "bsi": 0.2695846083662002,
+        "ndvi_mean_3x3": -0.26941442696173523,
+        "ndvi_std_3x3": -0.06867165836755694,
+        "s2_nobs": 0.03516573713393008,
+        "wc_tree_frac": -0.12338966922139714,
+        "wc_shrub_frac": -0.02435854285117973,
+        "wc_grass_frac": 0.09623586738168426,
+        "wc_crop_frac": 0.0008028006996251961,
+        "wc_built_frac": 0.050960943923298425,
+        "wc_water_frac": 0.004677184534321057,
+        "wc_class": 0.09403320210526155,
+        "cop_z": 0.16107679728928054,
+        "cop_minus_carto": -0.10500160160463676,
+        "vv": -0.04028796249001999,
+        "vh": -0.07005751763339003,
+        "vv_vh_ratio": 0.04327331856554919,
+        "canopy_h": -0.09360527048392449,
+        "h_canopy": 0.004687158004178804
+      },
+      "condition_number": 460645895.52233636
+    }
+  },
+  "tamil_nadu": {
+    "target_correlation": [
+      {
+        "feature": "cop_minus_carto",
+        "n": 200000,
+        "pearson": 0.41290550498678086,
+        "spearman": 0.3394272323873417
+      },
+      {
+        "feature": "tpi_5",
+        "n": 199565,
+        "pearson": -0.0997340137387935,
+        "spearman": -0.18539158741820094
+      },
+      {
+        "feature": "tpi_15",
+        "n": 199192,
+        "pearson": -0.0558443605702508,
+        "spearman": -0.15977693061266404
+      },
+      {
+        "feature": "plan_curvature",
+        "n": 197900,
+        "pearson": 0.12754583280098036,
+        "spearman": 0.14012940468717996
+      },
+      {
+        "feature": "profile_curvature",
+        "n": 197900,
+        "pearson": -0.08916046708015528,
+        "spearman": -0.13211077109163
+      },
+      {
+        "feature": "slope_std_5x5",
+        "n": 197967,
+        "pearson": -0.1564191432949774,
+        "spearman": -0.1023212498569721
+      },
+      {
+        "feature": "tri",
+        "n": 197900,
+        "pearson": -0.1749468031252177,
+        "spearman": -0.10063717010771171
+      },
+      {
+        "feature": "slope_mean_5x5",
+        "n": 197967,
+        "pearson": -0.1691066934359534,
+        "spearman": -0.0985359657857421
+      },
+      {
+        "feature": "raw_z",
+        "n": 200000,
+        "pearson": -0.16374128713402666,
+        "spearman": -0.09217541953390128
+      },
+      {
+        "feature": "elev_mean_3x3",
+        "n": 199751,
+        "pearson": -0.16166362953483926,
+        "spearman": -0.08875016511567677
+      },
+      {
+        "feature": "tan_slope",
+        "n": 197900,
+        "pearson": -0.1627438027228938,
+        "spearman": -0.08691819339454221
+      },
+      {
+        "feature": "slope_deg",
+        "n": 197900,
+        "pearson": -0.1643255973523995,
+        "spearman": -0.0869181933811252
+      },
+      {
+        "feature": "s2_nobs",
+        "n": 200000,
+        "pearson": -0.04552950464404118,
+        "spearman": -0.08656516620064329
+      },
+      {
+        "feature": "elev_std_3x3",
+        "n": 199751,
+        "pearson": -0.12431409167103218,
+        "spearman": -0.0858389889945925
+      },
+      {
+        "feature": "relief_5x5",
+        "n": 200000,
+        "pearson": -0.12610285894815093,
+        "spearman": -0.08394947069041556
+      },
+      {
+        "feature": "cop_z",
+        "n": 200000,
+        "pearson": -0.15831736528929735,
+        "spearman": -0.0808461274030748
+      },
+      {
+        "feature": "relief_15x15",
+        "n": 200000,
+        "pearson": -0.11159072260448138,
+        "spearman": -0.07222684157782523
+      },
+      {
+        "feature": "h_canopy",
+        "n": 96538,
+        "pearson": -0.07745421825930779,
+        "spearman": -0.06522906725840345
+      },
+      {
+        "feature": "vv_vh_ratio",
+        "n": 189783,
+        "pearson": -0.048370277530496275,
+        "spearman": -0.05354081792416641
+      },
+      {
+        "feature": "vv",
+        "n": 199609,
+        "pearson": -0.026182401341735544,
+        "spearman": -0.0487945464376894
+      },
+      {
+        "feature": "canopy_h",
+        "n": 188864,
+        "pearson": -0.070514744814959,
+        "spearman": -0.04526607182055018
+      },
+      {
+        "feature": "wc_built_frac",
+        "n": 200000,
+        "pearson": -0.03215220774347078,
+        "spearman": -0.03576569054544734
+      },
+      {
+        "feature": "wc_tree_frac",
+        "n": 200000,
+        "pearson": -0.05374836978039298,
+        "spearman": -0.03487902515148632
+      },
+      {
+        "feature": "ndmi",
+        "n": 167051,
+        "pearson": -0.012418851350840534,
+        "spearman": -0.033721340297982814
+      },
+      {
+        "feature": "bsi",
+        "n": 167051,
+        "pearson": 0.029962361428446344,
+        "spearman": 0.02679212633263377
+      },
+      {
+        "feature": "wc_shrub_frac",
+        "n": 200000,
+        "pearson": 0.026679160906993484,
+        "spearman": 0.025172035056936774
+      },
+      {
+        "feature": "band_B08",
+        "n": 167051,
+        "pearson": -0.005456229831505171,
+        "spearman": -0.02423604031826598
+      },
+      {
+        "feature": "band_B11",
+        "n": 167051,
+        "pearson": 0.02541270237709343,
+        "spearman": 0.02355157433629445
+      },
+      {
+        "feature": "ndvi_std_3x3",
+        "n": 167254,
+        "pearson": 0.001249781782433824,
+        "spearman": -0.021957056304988645
+      },
+      {
+        "feature": "wc_crop_frac",
+        "n": 200000,
+        "pearson": 0.0319472400717426,
+        "spearman": 0.02135809454935287
+      },
+      {
+        "feature": "ndwi",
+        "n": 167051,
+        "pearson": 0.00017765010038521716,
+        "spearman": 0.02090358916431543
+      },
+      {
+        "feature": "band_B12",
+        "n": 167051,
+        "pearson": 0.026707702030995935,
+        "spearman": 0.019251501645966437
+      },
+      {
+        "feature": "grad_east",
+        "n": 197900,
+        "pearson": 0.011232070057934992,
+        "spearman": 0.018540887731509963
+      },
+      {
+        "feature": "evi",
+        "n": 167051,
+        "pearson": -0.007019024720559169,
+        "spearman": -0.014440617653184204
+      },
+      {
+        "feature": "ndvi_mean_3x3",
+        "n": 167254,
+        "pearson": -0.00678236321727219,
+        "spearman": -0.01350510754771222
+      },
+      {
+        "feature": "ndvi",
+        "n": 167051,
+        "pearson": -0.0020628751222973945,
+        "spearman": -0.012677959363445488
+      },
+      {
+        "feature": "wc_water_frac",
+        "n": 200000,
+        "pearson": -0.028318119558090136,
+        "spearman": -0.01033081945481402
+      },
+      {
+        "feature": "band_B03",
+        "n": 167051,
+        "pearson": 0.0005261858063043649,
+        "spearman": -0.00947967328093472
+      },
+      {
+        "feature": "aspect_cos",
+        "n": 197900,
+        "pearson": -0.01049969696487951,
+        "spearman": -0.00863106114295368
+      },
+      {
+        "feature": "grad_north",
+        "n": 197900,
+        "pearson": 0.01750071432417959,
+        "spearman": 0.007256399030574033
+      },
+      {
+        "feature": "band_B04",
+        "n": 167051,
+        "pearson": 0.007824031097069802,
+        "spearman": -0.0063061704067488055
+      },
+      {
+        "feature": "aspect_sin",
+        "n": 197900,
+        "pearson": -0.00046980178774936996,
+        "spearman": -0.0038267427425571856
+      },
+      {
+        "feature": "vh",
+        "n": 189851,
+        "pearson": 0.001660962987637759,
+        "spearman": -0.002420470798703504
+      },
+      {
+        "feature": "wc_grass_frac",
+        "n": 200000,
+        "pearson": 0.005072746703780488,
+        "spearman": 0.00045409207956122514
+      },
+      {
+        "feature": "wc_class",
+        "n": 200000,
+        "pearson": -0.0022941486884465903,
+        "spearman": 0.00035437086417290913
+      },
+      {
+        "feature": "band_B02",
+        "n": 167051,
+        "pearson": -0.00044741520171051596,
+        "spearman": -7.610731170086981e-05
+      }
+    ],
+    "vif": [
+      {
+        "feature": "raw_z",
+        "vif": 54948708.68265604
+      },
+      {
+        "feature": "cop_z",
+        "vif": 54066250.24370145
+      },
+      {
+        "feature": "vh",
+        "vif": 41515291.902876556
+      },
+      {
+        "feature": "vv",
+        "vif": 30542059.848365825
+      },
+      {
+        "feature": "vv_vh_ratio",
+        "vif": 27942642.12876448
+      },
+      {
+        "feature": "elev_mean_3x3",
+        "vif": 18225510.948432527
+      },
+      {
+        "feature": "cop_minus_carto",
+        "vif": 12275.50127017931
+      },
+      {
+        "feature": "tan_slope",
+        "vif": 2552.671052365059
+      },
+      {
+        "feature": "slope_deg",
+        "vif": 2378.4085814242667
+      },
+      {
+        "feature": "ndvi",
+        "vif": 366.333961086565
+      },
+      {
+        "feature": "band_B04",
+        "vif": 338.02488397982023
+      },
+      {
+        "feature": "elev_std_3x3",
+        "vif": 281.6771821676822
+      },
+      {
+        "feature": "evi",
+        "vif": 225.0728135293472
+      },
+      {
+        "feature": "band_B03",
+        "vif": 161.10445068120026
+      },
+      {
+        "feature": "ndwi",
+        "vif": 134.65396112955762
+      },
+      {
+        "feature": "bsi",
+        "vif": 129.71099724706474
+      },
+      {
+        "feature": "band_B11",
+        "vif": 78.12305218539672
+      },
+      {
+        "feature": "band_B08",
+        "vif": 76.34504959106432
+      },
+      {
+        "feature": "tri",
+        "vif": 72.83323944278385
+      },
+      {
+        "feature": "wc_crop_frac",
+        "vif": 56.97502081544276
+      },
+      {
+        "feature": "wc_tree_frac",
+        "vif": 42.20562466396783
+      },
+      {
+        "feature": "wc_grass_frac",
+        "vif": 37.50535762783246
+      },
+      {
+        "feature": "wc_shrub_frac",
+        "vif": 37.259865016428236
+      },
+      {
+        "feature": "ndmi",
+        "vif": 36.7663573786511
+      },
+      {
+        "feature": "band_B02",
+        "vif": 36.44995003400161
+      },
+      {
+        "feature": "slope_mean_5x5",
+        "vif": 36.446353160661594
+      },
+      {
+        "feature": "band_B12",
+        "vif": 29.923754472690963
+      },
+      {
+        "feature": "relief_5x5",
+        "vif": 27.573689605614472
+      },
+      {
+        "feature": "ndvi_mean_3x3",
+        "vif": 11.501545966783189
+      },
+      {
+        "feature": "tpi_5",
+        "vif": 11.183139060541768
+      },
+      {
+        "feature": "profile_curvature",
+        "vif": 9.192653197467296
+      },
+      {
+        "feature": "wc_class",
+        "vif": 9.074588363911893
+      },
+      {
+        "feature": "plan_curvature",
+        "vif": 7.177131075396564
+      },
+      {
+        "feature": "wc_built_frac",
+        "vif": 6.740909249024846
+      },
+      {
+        "feature": "relief_15x15",
+        "vif": 4.012346146608131
+      },
+      {
+        "feature": "slope_std_5x5",
+        "vif": 3.5309369001633844
+      },
+      {
+        "feature": "tpi_15",
+        "vif": 2.5195192398278072
+      },
+      {
+        "feature": "grad_east",
+        "vif": 1.9196131600293718
+      },
+      {
+        "feature": "aspect_sin",
+        "vif": 1.9027386940889623
+      },
+      {
+        "feature": "canopy_h",
+        "vif": 1.8732217735694987
+      },
+      {
+        "feature": "grad_north",
+        "vif": 1.8391032938412561
+      },
+      {
+        "feature": "aspect_cos",
+        "vif": 1.8140799669963967
+      },
+      {
+        "feature": "wc_water_frac",
+        "vif": 1.4642821303495743
+      },
+      {
+        "feature": "ndvi_std_3x3",
+        "vif": 1.3088321400643625
+      },
+      {
+        "feature": "h_canopy",
+        "vif": 1.0875418164990605
+      },
+      {
+        "feature": "s2_nobs",
+        "vif": 1.0409576049412028
+      }
+    ],
+    "pca": {
+      "explained_ratio": [
+        0.21479214709270875,
+        0.1742870347554696,
+        0.060132464366853336,
+        0.055656767177215065,
+        0.04649844789699731,
+        0.042963065839137046,
+        0.03950961511536719,
+        0.03776191807097314,
+        0.03522228847330802,
+        0.033694295141504266
+      ],
+      "cumulative": [
+        0.21479214709270875,
+        0.38907918184817836,
+        0.4492116462150317,
+        0.5048684133922468,
+        0.5513668612892441,
+        0.5943299271283811,
+        0.6338395422437483,
+        0.6716014603147215,
+        0.7068237487880294,
+        0.7405180439295337
+      ],
+      "components_to_95pct": 22,
+      "loadings_pc1": {
+        "raw_z": 0.1610920938791032,
+        "grad_east": -0.0034881049534145614,
+        "grad_north": 0.00904183531429581,
+        "slope_deg": 0.1455218350501838,
+        "tan_slope": 0.14487529547125003,
+        "aspect_sin": -0.01083791079106297,
+        "aspect_cos": 0.005807346161175803,
+        "profile_curvature": 0.008742994646619621,
+        "plan_curvature": -0.024147598163678417,
+        "tri": 0.1380582763978661,
+        "tpi_5": 0.027242890665089434,
+        "tpi_15": 0.030894180052683094,
+        "relief_5x5": 0.1466599186432508,
+        "relief_15x15": 0.1244621694681586,
+        "elev_mean_3x3": 0.16107819183943858,
+        "elev_std_3x3": 0.1427995551887891,
+        "slope_mean_5x5": 0.1505410158748254,
+        "slope_std_5x5": 0.09896968070494899,
+        "band_B02": 0.2146969023599494,
+        "band_B03": 0.2144874423712266,
+        "band_B04": 0.2646949884067094,
+        "band_B08": -0.05669859237918001,
+        "band_B11": 0.24069237124322737,
+        "band_B12": 0.26042949786812847,
+        "ndvi": -0.2750968383333287,
+        "ndwi": 0.2184346054255042,
+        "ndmi": -0.26115195949290965,
+        "evi": -0.2641741835827974,
+        "bsi": 0.2695846083662002,
+        "ndvi_mean_3x3": -0.26941442696173523,
+        "ndvi_std_3x3": -0.06867165836755694,
+        "s2_nobs": 0.03516573713393008,
+        "wc_tree_frac": -0.12338966922139714,
+        "wc_shrub_frac": -0.02435854285117973,
+        "wc_grass_frac": 0.09623586738168426,
+        "wc_crop_frac": 0.0008028006996251961,
+        "wc_built_frac": 0.050960943923298425,
+        "wc_water_frac": 0.004677184534321057,
+        "wc_class": 0.09403320210526155,
+        "cop_z": 0.16107679728928054,
+        "cop_minus_carto": -0.10500160160463676,
+        "vv": -0.04028796249001999,
+        "vh": -0.07005751763339003,
+        "vv_vh_ratio": 0.04327331856554919,
+        "canopy_h": -0.09360527048392449,
+        "h_canopy": 0.004687158004178804
+      },
+      "condition_number": 460645895.52233636
+    }
+  }
+}

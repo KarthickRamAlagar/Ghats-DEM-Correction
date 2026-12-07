@@ -17,7 +17,7 @@ from rasterio.transform import from_origin
 from rasterio.vrt import WarpedVRT
 from rasterio.warp import transform_bounds
 
-LAYER_TOKENS = r"ensemble_flood_extent|ensemble_flood|flood_extent|exclusion_mask|exclusion|advisory_flags|advflag"
+LAYER_TOKENS = r"ensemble_flood_extent|ensemble_flood|flood_extent|exclusion_mask|exclusion_layer|exclusion|advisory_flags|advflag"
 
 
 @dataclass
@@ -46,19 +46,41 @@ def stem_key(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", s).strip("_")
 
 
+def _pairs_from_items(gfm_dir: Path) -> dict[str, Path]:
+    """flood-extent file -> exclusion file, read from items.csv (written by the GFM fetch). One exclusion mask is shared by many scenes of
+    a tile, so it is downloaded once and its name does not match the scene names: items.csv is the only exact pairing."""
+    f = Path(gfm_dir) / "items.csv"
+    if not f.exists():
+        return {}
+    import csv
+
+    out: dict[str, Path] = {}
+    with open(f, newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            fe, ex = (r.get("ensemble_flood_extent") or "").strip(), (r.get("exclusion_mask") or "").strip()
+            if fe and ex:
+                a, b = Path(gfm_dir) / fe.replace("\\", "/"), Path(gfm_dir) / ex.replace("\\", "/")
+                if b.exists():
+                    out[str(a.resolve())] = b
+    return out
+
+
 def list_scenes(gfm_dir: Path) -> list[dict]:
-    """One row per flood-extent file: path, date (from the year/month folders and the name), matching exclusion path if any."""
+    """One row per flood-extent file: path, date (from the year/month folders and the name), exclusion path if any.
+    Pairing order: items.csv (exact), then a shared file name (fallback for folders without items.csv)."""
     flood_dir = Path(gfm_dir) / "ensemble_flood_extent"
     excl_dir = Path(gfm_dir) / "exclusion_mask"
     excl = {}
     if excl_dir.exists():
         for p in excl_dir.rglob("*.tif"):
             excl[stem_key(p.name)] = p
+    exact = _pairs_from_items(gfm_dir)
     rows = []
     for p in sorted(flood_dir.rglob("*.tif")) if flood_dir.exists() else []:
         m = re.search(r"(20\d{2})(\d{2})(\d{2})", p.name)
         date = f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else f"{p.parent.parent.name}-{p.parent.name}-01"
-        rows.append({"path": p, "date": date, "key": stem_key(p.name), "exclusion": excl.get(stem_key(p.name))})
+        ex = exact.get(str(p.resolve())) or excl.get(stem_key(p.name))
+        rows.append({"path": p, "date": date, "key": stem_key(p.name), "exclusion": ex, "paired_by": "items.csv" if str(p.resolve()) in exact else ("name" if ex else "none")})
     return rows
 
 

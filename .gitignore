@@ -27,3 +27,15 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
+
+ops/ops_config.json
+ops/_rendered/
+ops/run/
+logs/
+
+# local leftovers
+*.zip
+zips/
+full_eval.log
+nohup.out
+README_UPDATE4.txt

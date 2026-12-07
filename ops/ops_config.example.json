@@ -1,0 +1,13 @@
+{
+  "ports": { "api": 8000, "nginx": 8081, "postgres": 5433, "redis": 6379, "prometheus": 9090, "grafana": 3000, "mlflow": 5000, "windows_exporter": 9182 },
+  "services": {
+    "postgres": { "service": "postgresql-x64-18" },
+    "redis": { "service": "Memurai" },
+    "mlflow": {},
+    "windows_exporter": { "dir": "C:\\ops\\windows_exporter" },
+    "prometheus": { "dir": "C:\\ops\\prometheus\\prometheus-3.15.1.windows-amd64\\prometheus-3.15.1.windows-amd64" },
+    "grafana": { "dir": "C:\\ops\\grafana\\grafana-13.2.4" },
+    "nginx": { "dir": "C:\\ops\\nginx\\nginx-1.30.6" }
+  },
+  "client_dist": ""
+}

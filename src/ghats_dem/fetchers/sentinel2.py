@@ -34,7 +34,15 @@ _MGRS_RE = re.compile(r"_T(\d{2}[A-Z]{3})_")
 
 
 def open_catalog():
-    return pystac_client.Client.open(PC_URL, modifier=planetary_computer.sign_inplace)
+    """UNSIGNED catalogue: file links are signed one by one right before each read (see _href).
+    sign_inplace signed every link once when a tile started; the Planetary Computer token lives ~45 min and a signed link cannot be
+    re-signed, so any tile still reading after that failed with WarpOperationError (seen at exactly 45m02s on two different runs)."""
+    return pystac_client.Client.open(PC_URL)
+
+
+def _href(item, key: str) -> str:
+    """Link of one asset with a fresh token (the library caches tokens and renews them when under a minute is left)."""
+    return planetary_computer.sign_url(item.assets[key].href)
 
 
 # ----------------------------------------------------------------------------- seasons
@@ -115,14 +123,14 @@ def scale_offset(item, asset_key: str) -> tuple[float, float]:
 
 def read_scl_valid(item, grid: TileGrid, valid_classes: list[int]) -> np.ndarray:
     """Boolean validity mask on the tile grid from the scene classification layer (nearest neighbour)."""
-    with rasterio.open(item.assets["SCL"].href) as ds:
+    with rasterio.open(_href(item, "SCL")) as ds:
         scl = warp_dataset_band(ds, 1, grid, resampling=Resampling.nearest)
     return np.isin(scl, valid_classes)  # NaN (no coverage) is never in the list -> invalid
 
 
 def read_band(item, band: str, grid: TileGrid) -> np.ndarray:
     scale, off = scale_offset(item, band)
-    with rasterio.open(item.assets[band].href) as ds:
+    with rasterio.open(_href(item, band)) as ds:
         dn = warp_dataset_band(ds, 1, grid, resampling=Resampling.bilinear)
     dn[dn <= 0] = np.nan  # DN 0 = no data
     return (dn * scale + off).astype(np.float32)

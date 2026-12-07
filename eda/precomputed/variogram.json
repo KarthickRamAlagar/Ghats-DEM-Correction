@@ -1,0 +1,106 @@
+{
+  "value_column": "elevation_error_signed",
+  "points": [
+    {
+      "distance_km": 14.54,
+      "semivariance": 1332.3286,
+      "n_pairs": 65128
+    },
+    {
+      "distance_km": 34.72,
+      "semivariance": 992.1948,
+      "n_pairs": 151039
+    },
+    {
+      "distance_km": 56.98,
+      "semivariance": 1166.5095,
+      "n_pairs": 210441
+    },
+    {
+      "distance_km": 79.37,
+      "semivariance": 1412.3666,
+      "n_pairs": 251610
+    },
+    {
+      "distance_km": 101.84,
+      "semivariance": 1580.9716,
+      "n_pairs": 278508
+    },
+    {
+      "distance_km": 124.4,
+      "semivariance": 1851.461,
+      "n_pairs": 295961
+    },
+    {
+      "distance_km": 147.08,
+      "semivariance": 2023.7727,
+      "n_pairs": 315095
+    },
+    {
+      "distance_km": 169.53,
+      "semivariance": 1964.4872,
+      "n_pairs": 327707
+    },
+    {
+      "distance_km": 192.13,
+      "semivariance": 1830.734,
+      "n_pairs": 325853
+    },
+    {
+      "distance_km": 214.6,
+      "semivariance": 2086.1632,
+      "n_pairs": 316072
+    },
+    {
+      "distance_km": 237.23,
+      "semivariance": 1883.8451,
+      "n_pairs": 297963
+    },
+    {
+      "distance_km": 259.73,
+      "semivariance": 1913.8987,
+      "n_pairs": 276698
+    },
+    {
+      "distance_km": 282.33,
+      "semivariance": 2242.4608,
+      "n_pairs": 245974
+    },
+    {
+      "distance_km": 304.8,
+      "semivariance": 2688.9742,
+      "n_pairs": 213294
+    },
+    {
+      "distance_km": 327.36,
+      "semivariance": 3451.444,
+      "n_pairs": 176326
+    },
+    {
+      "distance_km": 350.06,
+      "semivariance": 4301.5543,
+      "n_pairs": 146919
+    },
+    {
+      "distance_km": 372.6,
+      "semivariance": 5000.6655,
+      "n_pairs": 124092
+    },
+    {
+      "distance_km": 395.22,
+      "semivariance": 4792.1006,
+      "n_pairs": 102986
+    },
+    {
+      "distance_km": 417.78,
+      "semivariance": 4653.5628,
+      "n_pairs": 82716
+    },
+    {
+      "distance_km": 440.5,
+      "semivariance": 5016.4181,
+      "n_pairs": 69193
+    }
+  ],
+  "note": "Semivariance rises with distance then flattens; the distance where it flattens (the range) is the evidence for the spatial-block size used in cross-validation."
+}

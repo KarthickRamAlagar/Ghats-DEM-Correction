@@ -1,0 +1,337 @@
+{
+ "uid": "dem-maths-ops",
+ "title": "DEM Maths: API and services",
+ "tags": [
+  "dem",
+  "maths"
+ ],
+ "timezone": "browser",
+ "schemaVersion": 39,
+ "version": 1,
+ "refresh": "5s",
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "title": "Services up",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "dem_service_up",
+     "legendFormat": "{{service}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "DOWN",
+         "color": "red"
+        },
+        "1": {
+         "text": "UP",
+         "color": "green"
+        }
+       }
+      }
+     ],
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "colorMode": "background",
+    "textMode": "name"
+   }
+  },
+  {
+   "id": 2,
+   "title": "Requests per second by area",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (area) (rate(dem_http_requests_total[1m]))",
+     "legendFormat": "{{area}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 3,
+   "title": "p95 latency by area",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "histogram_quantile(0.95, sum by (le, area) (rate(dem_http_request_seconds_bucket[2m])))",
+     "legendFormat": "{{area}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 4,
+   "title": "Error share (5xx)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 8,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(rate(dem_http_requests_total{status=\"5xx\"}[2m])) / clamp_min(sum(rate(dem_http_requests_total[2m])),0.001)",
+     "legendFormat": "5xx share",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percentunit"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 5,
+   "title": "API memory (RSS)",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 12,
+    "w": 8,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "dem_process_rss_bytes",
+     "legendFormat": "FastAPI",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 6,
+   "title": "API CPU",
+   "type": "timeseries",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 12,
+    "w": 8,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "dem_process_cpu_percent",
+     "legendFormat": "FastAPI",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 7,
+   "title": "Requests in total",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 19,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(dem_http_requests_total)",
+     "legendFormat": "all",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 8,
+   "title": "Uptime",
+   "type": "stat",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 19,
+    "w": 6,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "dem_uptime_seconds",
+     "legendFormat": "API",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   }
+  },
+  {
+   "id": 9,
+   "title": "Slowest area (mean s)",
+   "type": "bargauge",
+   "datasource": {
+    "type": "prometheus",
+    "uid": "dem-prometheus"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 19,
+    "w": 12,
+    "h": 4
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "topk(6, sum by (area) (dem_http_request_seconds_sum) / sum by (area) (dem_http_request_seconds_count))",
+     "legendFormat": "{{area}}",
+     "datasource": {
+      "type": "prometheus",
+      "uid": "dem-prometheus"
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   }
+  }
+ ]
+}

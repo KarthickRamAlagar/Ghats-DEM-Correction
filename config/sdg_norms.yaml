@@ -1,0 +1,42 @@
+# Unit costs and assumptions for the Tamil Nadu recovery-need ESTIMATE. Every value carries its source and a status.
+# status: "documented" = read from an official order; "reported" = from news reports of an announced amount; "assumption" = ours, to be checked.
+# The output is an estimated recovery need, NOT a release decision. Nothing here authorises funds.
+currency: INR
+crop_loss_per_ha:                      # Rs per hectare of flooded cropland
+  low:
+    value: 3000
+    status: documented
+    source: "G.O. (Ms) No. 09, Revenue and Disaster Management Dept, 04.01.2022 - other samba crops, input subsidy"
+  high:
+    value: 20000
+    status: documented
+    source: "G.O. (Ms) No. 09, 04.01.2022 - irrigated crops (Rs 13,500 SDRF + Rs 6,500 State)"
+  perennial_horticulture:
+    value: 25000
+    status: documented
+    source: "G.O. (Ms) No. 09, 04.01.2022 - perennial horticulture (Rs 18,000 SDRF + Rs 7,000 State). Not used in the range: land cover does not separate crop types."
+relief_cash_per_household:
+  value: 6000
+  status: reported
+  source: "Cyclone Michaung, Dec 2023: Rs 6,000 per affected family (Deccan Herald, DT Next news reports). Not a standing norm."
+household_size:
+  low: 3.9
+  high: 3.9
+  status: derived
+  source: "Census 2011: 72,147,030 people / 18,493,003 households = 3.90 (see config/sdg_economy.yaml). Held fixed; it is a 2011 state average, not a district value."
+relief_cash_low_per_household:
+  value: 2000
+  status: reported
+  source: "Cyclone Fengal, Dec 2024: Rs 2,000 per affected family (Business Standard, ThePrint news reports)."
+death_ex_gratia:
+  value: 400000
+  status: documented
+  source: "G.O. 705 (03.12.2020), Nivar cyclone: Rs 4 lakh from SDRF. Not used: the chain does not estimate deaths."
+house_damage:
+  status: missing
+  source: "No Tamil Nadu per-unit house, livestock or household-goods rate found in the orders read. Annex pages 4-15 of the MHA norms letter are scans and still to be read."
+# Land below this many metres above mean sea level counts as 'low-lying' in the what-if (terrain only: no tide, surge, rain or drainage physics).
+thresholds_m: [1, 2, 3, 5, 7.5, 10, 15]
+default_threshold_m: 5
+# Share of low-lying land assumed hit in the what-if. 1.0 = all of it (an upper bound). It is NOT a probability.
+hit_share: 1.0

@@ -40,8 +40,11 @@ def find_boundary_file(level: str, folder: Path | None = None) -> Path:
     return hits[0]
 
 
-def load_districts(state_polygon=None, adm2_path: Path | None = None, min_share: float = 0.5) -> list[District]:
-    """ADM2 features that lie (at least `min_share` of their area) inside the state polygon."""
+UNION_TERRITORIES = ("Puducherry", "Karaikal", "Mahe", "Yanam")        # enclaves inside or beside Tamil Nadu that are not part of the state
+
+
+def load_districts(state_polygon=None, adm2_path: Path | None = None, min_share: float = 0.5, exclude=UNION_TERRITORIES) -> list[District]:
+    """ADM2 features that lie (at least `min_share` of their area) inside the state polygon, without the Union Territory enclaves."""
     if state_polygon is None:
         from ghats_dem.regions import build_regions, union_polygon
         state_polygon = union_polygon(build_regions())
@@ -50,7 +53,7 @@ def load_districts(state_polygon=None, adm2_path: Path | None = None, min_share:
     out = []
     for f in feats:
         g = shape(f["geometry"])
-        if g.is_empty or not g.intersects(state_polygon):
+        if g.is_empty or not g.intersects(state_polygon) or norm_name(f["properties"].get("shapeName", "")) in {norm_name(e) for e in exclude}:
             continue
         share = g.intersection(state_polygon).area / g.area if g.area > 0 else 0
         if share >= min_share:

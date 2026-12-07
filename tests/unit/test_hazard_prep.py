@@ -172,3 +172,55 @@ def test_chirps_power_and_join(tmp_path):
     rr = r.assign(district=r.district.replace({"Alpha": "Chennai"}))
     j = T.chennai_join(rr, lakes)
     assert len(j) == 2 and "rain_mm_Chennai" in j.columns
+
+
+def test_lake_file_with_year_rows_and_month_columns(tmp_path):
+    f = tmp_path / "Red Hills Lake (Puzhal Aeri) Storage Levels from 2003.csv"
+    f.write_text("Year,Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\n2003,100,90,80,70,60,50,40,30,20,10,5,\n2004,\"1,200\",-,3,4,5,6,7,8,9,10,11,12\n")
+    g = tmp_path / "Poondi Lake Storage Levels from 2003.csv"
+    g.write_text("Year,Jan (In mcft),Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec\n2003,500,400,300,200,100,90,80,70,60,50,40,30\n")
+    df = T.lake_monthly([f, g])
+    assert set(df.lake) == {"redhills", "poondi"}
+    rh = df[df.lake == "redhills"].set_index("month").storage_mcft
+    assert rh[pd.Timestamp("2003-01-01")] == 100 and rh[pd.Timestamp("2004-01-01")] == 1200
+    assert pd.Timestamp("2004-02-01") not in rh.index and pd.Timestamp("2003-12-01") not in rh.index
+    assert len(df[df.lake == "poondi"]) == 12
+
+
+def test_real_gfm_names_pair_flood_and_exclusion_files():
+    a = ff.stem_key("ENSEMBLE_FLOOD_20190607T002431_VV_AS020M_E024N006T3.tif")
+    b = ff.stem_key("EXCLUSION_LAYER_20190607T002431_VV_AS020M_E024N006T3.tif")
+    assert a == b == ff.stem_key("ENSEMBLE_FLOOD_20190607T002431_VV_AS020M_E024N006T3")      # the items.csv id has the same key
+
+
+def test_union_territories_are_left_out(tmp_path):
+    feats = [{"type": "Feature", "properties": {"shapeName": n, "shapeID": n}, "geometry": mapping(box(i, 0, i + 1, 1))} for i, n in enumerate(["Chennai", "Puducherry", "Karaikal"])]
+    p = tmp_path / "x-ADM2.geojson"
+    p.write_text(json.dumps({"type": "FeatureCollection", "features": feats}))
+    assert [d.name for d in D.load_districts(box(-1, -1, 5, 2), p)] == ["Chennai"]
+
+
+def test_lake_total_ignores_short_record_lakes():
+    months = pd.date_range("2003-01-01", periods=50, freq="MS")
+    long_ = pd.DataFrame({"lake": "poondi", "month": months, "storage_mcft": 10.0})
+    long2 = pd.DataFrame({"lake": "redhills", "month": months, "storage_mcft": 5.0})
+    short = pd.DataFrame({"lake": "kannankottai", "month": months[-5:], "storage_mcft": 1.0})
+    tot = T.lake_total(pd.concat([long_, long2, short]))
+    assert len(tot) == 50 and tot.total_mcft.iloc[0] == 15
+
+
+def test_exclusion_is_paired_through_items_csv_when_names_differ(tmp_path):
+    import csv
+    make_scene(tmp_path, "20200710_A", (10, 30))
+    make_scene(tmp_path, "20200711_B", (20, 40))
+    shared = tmp_path / "exclusion_mask" / "2020" / "07" / "TILE_EXCLUSION_MASK_ONE_FOR_ALL.tif"           # name matches neither scene
+    shared.parent.mkdir(parents=True, exist_ok=True)
+    shared.write_bytes(b"x")
+    flood = sorted((tmp_path / "ensemble_flood_extent").rglob("*.tif"))
+    with open(tmp_path / "items.csv", "w", newline="", encoding="utf-8") as fh:
+        w = csv.DictWriter(fh, fieldnames=["ensemble_flood_extent", "exclusion_mask"])
+        w.writeheader()
+        for f in flood:
+            w.writerow({"ensemble_flood_extent": str(f.relative_to(tmp_path)).replace("/", "\\"), "exclusion_mask": str(shared.relative_to(tmp_path)).replace("/", "\\")})
+    scenes = ff.list_scenes(tmp_path)
+    assert all(s["paired_by"] == "items.csv" and s["exclusion"] == shared for s in scenes) and len(scenes) == len(flood)

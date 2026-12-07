@@ -82,3 +82,15 @@ eda:
   scatter_sample: 5000
   histogram_bins: 50
   grid_cell_deg: 0.05
+
+maths:
+  # Maths engine (physics + numerical optimisation, no machine learning). Declared BEFORE any score exists.
+  techniques: [raw, median_shift, idw, nearest, linear, cubic, spline, kriging_ok, nuth_kaab, physics, ridge, huber, lasso, kernel_ridge, physics_ridge, reg_kriging, kernel_xy, additive_xy, kernel_xy_kriging, datum_rk]
+  max_train: 40000                 # rows used to fit one model (random subsample of the training strips); the full set is still scored
+  max_test: 60000                  # rows scored per fold (random subsample of the test strip)
+  n_inner_folds: 4                 # inner block folds used to tune lambda etc. (never the outer test strip, never the frozen strip)
+  alpha: 0.10                      # conformal intervals target 90 % coverage
+  hills_min_elev_m: 300.0          # hills-vs-plains transfer test: hills = raw_z >= this
+  bootstrap_reps: 1000
+  reference_rule: best_baseline    # each technique is compared with the best baseline by pooled CV RMSE
+  weights: true                    # WLS weights 1/(a+b*tan slope)^2

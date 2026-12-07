@@ -10,6 +10,7 @@ import shapely
 
 from ghats_dem.hazard.districts import District, norm_name, pick
 
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 LAKES = ["poondi", "cholavaram", "redhills", "chembarambakkam", "kannankottai", "thervoy", "veeranam"]
 
 
@@ -21,6 +22,16 @@ def tidy_lake_file(path: Path) -> pd.DataFrame:
     """One OpenCity lake CSV -> (lake, month, storage_mcft). Handles long (date, lake, value), wide (date + one column per lake) and one-lake files."""
     df = pd.read_csv(path)
     cols = list(df.columns)
+    mcols = {c: MONTHS.index(str(c).strip().lower()[:3]) + 1 for c in cols if str(c).strip().lower()[:3] in MONTHS}
+    ycol0 = pick(cols, "year")
+    if ycol0 is not None and len(mcols) >= 6:                                       # one row per year, one column per month (OpenCity layout)
+        lake = next((l for l in LAKES if l in norm_name(path.name)), norm_name(path.stem))
+        long = df.melt(id_vars=ycol0, value_vars=list(mcols), var_name="m", value_name="storage_mcft")
+        long["year"] = pd.to_numeric(long[ycol0], errors="coerce")
+        long["storage_mcft"] = pd.to_numeric(long["storage_mcft"].astype(str).str.replace(",", "").str.strip(), errors="coerce")
+        long = long.dropna(subset=["year", "storage_mcft"])
+        long["month"] = pd.to_datetime(dict(year=long.year.astype(int), month=long.m.map(mcols), day=1))
+        return long.assign(lake=lake)[["lake", "month", "storage_mcft"]]
     dcol = pick(cols, "date", "month_year", "period")
     if dcol is None and pick(cols, "year") is not None and pick(cols, "month") is not None:
         ycol, mcol = pick(cols, "year"), pick(cols, "month")
@@ -59,8 +70,13 @@ def lake_monthly(files: list[Path]) -> pd.DataFrame:
     return df.sort_values(["lake", "month"]).reset_index(drop=True)
 
 
-def lake_total(df: pd.DataFrame) -> pd.DataFrame:
-    n = df.lake.nunique()
+def lake_total(df: pd.DataFrame, min_share: float = 0.8) -> pd.DataFrame:
+    """Total over the lakes with a long record (a lake with under `min_share` of the longest record, like Kannankottai from 2020, is left out
+    of the total), for months in which all of those lakes reported."""
+    counts = df.groupby("lake").month.nunique()
+    keep = counts[counts >= min_share * counts.max()].index
+    df = df[df.lake.isin(keep)]
+    n = len(keep)
     t = df.groupby("month").agg(total_mcft=("storage_mcft", "sum"), lakes_reported=("lake", "nunique")).reset_index()
     t = t[t.lakes_reported == n].drop(columns="lakes_reported")
     t["pct_of_record_max"] = 100 * t.total_mcft / t.total_mcft.max()

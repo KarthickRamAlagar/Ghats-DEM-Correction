@@ -195,3 +195,17 @@ def test_sentinel1_refuses_to_run_without_credentials(monkeypatch):
     monkeypatch.setattr(S1.config, "CDSE_CLIENT_SECRET", None)
     with pytest.raises(RuntimeError):
         S1.get_sh_config()
+
+
+def test_sentinel2_links_are_signed_just_in_time_not_when_the_catalogue_is_searched(monkeypatch):
+    """Regression: links signed once per tile expired after ~45 min and killed every tile still running (WarpOperationError)."""
+    from types import SimpleNamespace
+
+    from ghats_dem.fetchers import sentinel2 as S2
+
+    calls = []
+    monkeypatch.setattr(S2.planetary_computer, "sign_url", lambda u: calls.append(u) or u + "?sig=NEW")
+    item = SimpleNamespace(assets={"B04": SimpleNamespace(href="https://acct.blob.core.windows.net/c/B04.tif")})
+    assert S2._href(item, "B04").endswith("?sig=NEW") and S2._href(item, "B04").endswith("?sig=NEW") and len(calls) == 2   # signed on every read
+    import inspect
+    assert "sign_inplace" not in inspect.getsource(S2.open_catalog).replace("sign_inplace signed", "")

@@ -1,0 +1,9 @@
+nohup: ignoring input
+856,856 points in 20 one-degree tiles (8.03-13.61 N, 76.20-80.40 E)
+[fab] fetching tiles ...
+  FABDEM N00E070-N10E080_FABDEM_V1-0.zip: taking 2 tiles by partial download
+    N09E078_FABDEM_V1-0.tif ok
+    N09E079_FABDEM_V1-0.tif ok
+  FABDEM N10E070-N20E080_FABDEM_V1-0.zip: taking 13 tiles by partial download
+    N10E076_FABDEM_V1-0.tif ok
+    N10E077_FABDEM_V1-0.tif ok

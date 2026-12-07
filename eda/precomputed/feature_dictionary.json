@@ -1,0 +1,583 @@
+[
+  {
+    "column": "granule_id",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "source_date",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "source_year",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "rgt",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "cycle",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "ground_track",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "spot",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "beam_strength",
+    "unit": "-",
+    "source": "ICESat-2 ATL08",
+    "meaning": "strong (spots 1,3,5) or weak.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "latitude",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "longitude",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "elevation_ref",
+    "unit": "m",
+    "source": "ICESat-2 ATL08",
+    "meaning": "Terrain height of the 100 m land segment (h_te_best_fit): the reference we trust.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "h_te_uncertainty",
+    "unit": "m",
+    "source": "ICESat-2 ATL08",
+    "meaning": "Uncertainty of the terrain height. Used to weight least squares and to screen points.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "h_te_std",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "h_te_interp",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "atl08_terrain_slope",
+    "unit": "m/m",
+    "source": "ICESat-2 ATL08",
+    "meaning": "ATL08's own along-track terrain slope.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "n_te_photons",
+    "unit": "count",
+    "source": "ICESat-2 ATL08",
+    "meaning": "Terrain photons in the segment.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "h_canopy",
+    "unit": "m",
+    "source": "ICESat-2 ATL08",
+    "meaning": "ATL08's own canopy height of the segment (98th percentile relative height).",
+    "missing_fraction": 0.5471
+  },
+  {
+    "column": "n_ca_photons",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "terrain_flg",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "segment_landcover",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "segment_snowcover",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "night_flag",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "cloud_flag_atm",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "layer_flag",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "msw_flag",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "geoid",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 1.0
+  },
+  {
+    "column": "dem_h",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "datum_mode",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "raw_z",
+    "unit": "m",
+    "source": "CartoDEM",
+    "meaning": "CartoDEM height at the point's pixel (the DEM being corrected).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "grad_east",
+    "unit": "m/m",
+    "source": "CartoDEM",
+    "meaning": "Horn east gradient dz/dx, latitude-aware pixel size. Linear term of the Nuth-Kaab horizontal-shift model.",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "grad_north",
+    "unit": "m/m",
+    "source": "CartoDEM",
+    "meaning": "Horn north gradient dz/dy. With grad_east: dh = dx*gx + dy*gy + dz.",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "slope_deg",
+    "unit": "deg",
+    "source": "CartoDEM",
+    "meaning": "Slope angle atan(sqrt(gx^2+gy^2)).",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "tan_slope",
+    "unit": "m/m",
+    "source": "CartoDEM",
+    "meaning": "tan(slope). Slope-dependent noise model: RMS ~ a + b*tan_slope.",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "aspect_sin",
+    "unit": "-",
+    "source": "CartoDEM",
+    "meaning": "sin(aspect), aspect = downslope direction clockwise from north.",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "aspect_cos",
+    "unit": "-",
+    "source": "CartoDEM",
+    "meaning": "cos(aspect).",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "profile_curvature",
+    "unit": "1/m",
+    "source": "CartoDEM",
+    "meaning": "Zevenbergen-Thorne curvature along the slope direction.",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "plan_curvature",
+    "unit": "1/m",
+    "source": "CartoDEM",
+    "meaning": "Zevenbergen-Thorne curvature across the slope direction.",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "tri",
+    "unit": "m",
+    "source": "CartoDEM",
+    "meaning": "Riley terrain ruggedness index (3x3).",
+    "missing_fraction": 0.0119
+  },
+  {
+    "column": "tpi_5",
+    "unit": "m",
+    "source": "CartoDEM",
+    "meaning": "Topographic position: height minus mean of a 5x5 window.",
+    "missing_fraction": 0.0024
+  },
+  {
+    "column": "tpi_15",
+    "unit": "m",
+    "source": "CartoDEM",
+    "meaning": "Topographic position, 15x15 window.",
+    "missing_fraction": 0.0049
+  },
+  {
+    "column": "relief_5x5",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "relief_15x15",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "elev_mean_3x3",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0013
+  },
+  {
+    "column": "elev_std_3x3",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0013
+  },
+  {
+    "column": "slope_mean_5x5",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0117
+  },
+  {
+    "column": "slope_std_5x5",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0117
+  },
+  {
+    "column": "band_B02",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "band_B03",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "band_B04",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "band_B08",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "band_B11",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "band_B12",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "ndvi",
+    "unit": "-",
+    "source": "Sentinel-2",
+    "meaning": "Normalised difference vegetation index, dry-season median composite.",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "ndwi",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "ndmi",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "evi",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "bsi",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1683
+  },
+  {
+    "column": "ndvi_mean_3x3",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1672
+  },
+  {
+    "column": "ndvi_std_3x3",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1672
+  },
+  {
+    "column": "s2_nobs",
+    "unit": "count",
+    "source": "Sentinel-2",
+    "meaning": "Cloud-free observations behind each composite pixel.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_tree_frac",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_shrub_frac",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_grass_frac",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_crop_frac",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_built_frac",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_water_frac",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "wc_class",
+    "unit": "fraction/class",
+    "source": "ESA WorldCover 2021",
+    "meaning": "Share of each land-cover class in the 30 m cell (10 m source), or the modal class (wc_class).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "cop_z",
+    "unit": "m",
+    "source": "Copernicus DEM GLO-30",
+    "meaning": "Independent second DEM (a surface model, includes canopy).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "cop_minus_carto",
+    "unit": "m",
+    "source": "derived",
+    "meaning": "cop_z - raw_z: disagreement between the two DEMs, a free signal about local error.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "vv",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0038
+  },
+  {
+    "column": "vh",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.104
+  },
+  {
+    "column": "vv_vh_ratio",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.1045
+  },
+  {
+    "column": "canopy_h",
+    "unit": "m",
+    "source": "user-supplied raster",
+    "meaning": "Canopy height (GEDI/Landsat or ETH). Canopy bias model: error = -f * canopy_h, 0<=f<=1.",
+    "missing_fraction": 0.1193
+  },
+  {
+    "column": "tile_id",
+    "unit": "-",
+    "source": "derived",
+    "meaning": "1-degree tile, named by its south-west corner, e.g. N11E076.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "pixel_row",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "pixel_col",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "elevation_error_signed",
+    "unit": "m",
+    "source": "derived",
+    "meaning": "elevation_ref - raw_z. Positive = CartoDEM too low. THE TARGET. Corrected DEM = raw_z + predicted error.",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "region",
+    "unit": "-",
+    "source": "derived",
+    "meaning": "Region key from config/regions.yaml (now one region: tamil_nadu).",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "is_gross_outlier",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "aw_z",
+    "unit": "m",
+    "source": "Planetary Computer / University of Bristol",
+    "meaning": "ALOS World 3D 30 m surface height in metres (JAXA), read at the point. A surface model: it includes treetops and roofs (m, Planetary Computer)",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "nasa_z",
+    "unit": "m",
+    "source": "Planetary Computer / University of Bristol",
+    "meaning": "NASADEM 30 m height in metres (reprocessed SRTM), read at the point (m, Planetary Computer)",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "strip_id",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  },
+  {
+    "column": "is_frozen",
+    "unit": "",
+    "source": "",
+    "meaning": "",
+    "missing_fraction": 0.0
+  }
+]

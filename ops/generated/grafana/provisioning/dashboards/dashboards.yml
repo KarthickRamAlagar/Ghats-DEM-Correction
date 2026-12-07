@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: DEM Maths
+    folder: DEM Maths
+    type: file
+    options:
+      path: E:/Fahad/Ghats-DEM-Correction/ops/grafana/dashboards

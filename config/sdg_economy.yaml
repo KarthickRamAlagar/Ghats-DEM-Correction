@@ -1,0 +1,58 @@
+# Micro and macro economic context for the Tamil Nadu SDG engine. Every value carries its source and a status.
+# status: "official" = read from an official page/document; "reported" = read from a news article that quotes the official release;
+#         "derived" = computed here from two sourced numbers; "approximate" = read off a chart, not a printed number.
+# Used only as scale and context. Nothing here is a forecast and nothing authorises funds.
+macro:
+  gsdp_2024_25_constant:
+    value_inr_crore: 1723000
+    status: reported
+    note: "constant prices, base 2011-12; real growth 9.69%"
+    source: "MoSPI state estimates as reported by The South First (5 Apr 2025): https://thesouthfirst.com/tamilnadu/tamil-nadu-tops-indias-growth-charts-with-9-69-percent-gsdp-surge-29-percent-jump-in-per-capita-income"
+  per_capita_income_2024_25_constant:
+    value_inr: 196000
+    status: reported
+    source: "same article (constant prices)"
+  per_capita_income_current:
+    value_inr: 358000
+    status: reported
+    note: "reference year not stated in the article"
+    source: "same article"
+micro:
+  mpce_rural_2023_24:
+    value_inr: 5872
+    status: official
+    note: "monthly per-person consumption, with imputation (5,701 without)"
+    source: "MoSPI HCES 2023-24 press note, Tamil Nadu state chart: https://www.mospi.gov.in/sites/default/files/press_release/HCES_Press_Note_2023-24_27122024_rev.pdf"
+  mpce_urban_2023_24:
+    value_inr: 8325
+    status: official
+    note: "with imputation (8,165 without)"
+    source: "same MoSPI press note"
+  mpce_all_india_rural_2023_24:
+    value_inr: 4122
+    status: reported
+    note: "all-India comparison, with imputation. Taken from the same MoSPI press note as the figures above, as shown in the ML app; not re-read from the PDF in this project"
+    source: "MoSPI HCES 2023-24 press note: https://www.mospi.gov.in/sites/default/files/press_release/HCES_Press_Note_2023-24_27122024_rev.pdf"
+  mpce_all_india_urban_2023_24:
+    value_inr: 6996
+    status: reported
+    source: "same MoSPI press note (see the rural line)"
+census_2011:
+  population: 72147030
+  households: 18493003
+  average_household_size: 3.90
+  status: derived
+  source: "population from Tamil Nadu Department of Economics and Statistics, Area and Population table 1.1 (https://des.tn.gov.in/sites/default/files/2023-05/areaandpopulation.pdf); households from Census of India 2011 via CEIC (https://ceicdata.com/en/india/census-number-of-households-by-size-tamil-nadu). Size = population / households."
+nutrition_nfhs5_2019_21:
+  stunting_pct: {value: 25, status: official, source: "NITI Aayog State Nutrition Profile, Tamil Nadu (NFHS-5): https://www.niti.gov.in/sites/default/files/2022-07/SNP_Tamil%20Nadu_Final.pdf"}
+  underweight_pct: {value: 22, status: approximate, source: "same profile, read from a chart (not a printed sentence)"}
+  wasting_pct: {value: 15, status: approximate, source: "same profile, read from a chart (not a printed sentence)"}
+relief_amounts:
+  michaung_2023:
+    value_inr_per_family: 6000
+    status: reported
+    source: "Cyclone Michaung, Dec 2023, announced by the Chief Minister (Deccan Herald, DT Next, Tribune)"
+  fengal_2024:
+    value_inr_per_family: 2000
+    status: reported
+    source: "Cyclone Fengal, Dec 2024, announced by the Chief Minister (Business Standard, ThePrint)"

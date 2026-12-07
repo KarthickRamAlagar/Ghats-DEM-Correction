@@ -1,0 +1,37 @@
+15:11:30 | INFO | 3205 scenes, years 2019-2025; 390 carry the GFM anomaly flag
+15:12:13 | INFO | cuddalore_ponnaiyar 2019: ['lower', 'upper'] done, scenes {'lower': 82, 'upper': 88} | 43s
+15:12:51 | INFO | cuddalore_ponnaiyar 2020: ['lower', 'upper'] done, scenes {'lower': 58, 'upper': 60} | 38s
+15:13:31 | INFO | cuddalore_ponnaiyar 2021: ['lower', 'upper'] done, scenes {'lower': 46, 'upper': 62} | 40s
+15:14:04 | INFO | cuddalore_ponnaiyar 2022: ['lower', 'upper'] done, scenes {'lower': 45, 'upper': 51} | 33s
+15:14:36 | INFO | cuddalore_ponnaiyar 2023: ['lower', 'upper'] done, scenes {'lower': 48, 'upper': 48} | 32s
+15:15:10 | INFO | cuddalore_ponnaiyar 2024: ['lower', 'upper'] done, scenes {'lower': 47, 'upper': 51} | 33s
+15:15:45 | INFO | cuddalore_ponnaiyar 2025: ['lower', 'upper'] done, scenes {'lower': 47, 'upper': 57} | 36s
+15:18:15 | INFO | cauvery_delta 2019: ['lower', 'upper'] done, scenes {'lower': 86, 'upper': 92} | 148s
+15:20:18 | INFO | cauvery_delta 2020: ['lower', 'upper'] done, scenes {'lower': 34, 'upper': 37} | 124s
+15:22:29 | INFO | cauvery_delta 2021: ['lower', 'upper'] done, scenes {'lower': 26, 'upper': 36} | 131s
+15:24:27 | INFO | cauvery_delta 2022: ['lower', 'upper'] done, scenes {'lower': 20, 'upper': 32} | 118s
+15:26:27 | INFO | cauvery_delta 2023: ['lower', 'upper'] done, scenes {'lower': 32, 'upper': 32} | 119s
+15:28:26 | INFO | cauvery_delta 2024: ['lower', 'upper'] done, scenes {'lower': 30, 'upper': 34} | 120s
+15:30:36 | INFO | cauvery_delta 2025: ['lower', 'upper'] done, scenes {'lower': 24, 'upper': 38} | 130s
+15:32:02 | INFO | tamirabarani_south 2019: ['lower', 'upper'] done, scenes {'lower': 126, 'upper': 129} | 85s
+15:33:13 | INFO | tamirabarani_south 2020: ['lower', 'upper'] done, scenes {'lower': 105, 'upper': 107} | 71s
+15:34:29 | INFO | tamirabarani_south 2021: ['lower', 'upper'] done, scenes {'lower': 110, 'upper': 126} | 76s
+15:35:44 | INFO | tamirabarani_south 2022: ['lower', 'upper'] done, scenes {'lower': 120, 'upper': 120} | 75s
+15:37:04 | INFO | tamirabarani_south 2023: ['lower', 'upper'] done, scenes {'lower': 132, 'upper': 132} | 80s
+15:38:26 | INFO | tamirabarani_south 2024: ['lower', 'upper'] done, scenes {'lower': 126, 'upper': 140} | 82s
+15:39:52 | INFO | tamirabarani_south 2025: ['lower', 'upper'] done, scenes {'lower': 122, 'upper': 144} | 86s
+15:40:25 | INFO | 2019 lower: people 0, cropland 0.0 km2
+15:40:53 | INFO | 2019 upper: people 0, cropland 0.0 km2
+15:41:21 | INFO | 2020 lower: people 0, cropland 0.0 km2
+15:41:49 | INFO | 2020 upper: people 0, cropland 0.0 km2
+15:42:17 | INFO | 2021 lower: people 0, cropland 0.0 km2
+15:42:45 | INFO | 2021 upper: people 0, cropland 0.0 km2
+15:43:13 | INFO | 2022 lower: people 0, cropland 0.0 km2
+15:43:40 | INFO | 2022 upper: people 0, cropland 0.0 km2
+15:44:09 | INFO | 2023 lower: people 0, cropland 0.0 km2
+15:44:37 | INFO | 2023 upper: people 0, cropland 0.0 km2
+15:45:05 | INFO | 2024 lower: people 0, cropland 0.0 km2
+15:45:33 | INFO | 2024 upper: people 0, cropland 0.0 km2
+15:46:02 | INFO | 2025 lower: people 0, cropland 0.0 km2
+15:46:29 | INFO | 2025 upper: people 0, cropland 0.0 km2
+15:46:30 | INFO | district_exposure_by_year.csv: 532 rows; rows above the data-area population: 0

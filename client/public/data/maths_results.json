@@ -1,0 +1,821 @@
+{
+ "region": "Tamil Nadu",
+ "source": "Real golden layer, 856,856 rows (7.02% gross outliers removed). Up to 40,000 training rows per fit and up to 60,000 scored rows per fold.",
+ "stages": {
+  "cv": {
+   "label": "Outer cross-validation",
+   "n": 240000,
+   "rows": [
+    {
+     "technique": "reg_kriging",
+     "rmse": 1.446,
+     "red": 34.878,
+     "nmad": 1.087,
+     "le90": 2.184,
+     "r2": 0.255
+    },
+    {
+     "technique": "kriging_ok",
+     "rmse": 1.746,
+     "red": 21.36,
+     "nmad": 1.367,
+     "le90": 2.8,
+     "r2": -0.087
+    },
+    {
+     "technique": "median_shift",
+     "rmse": 1.752,
+     "red": 21.068,
+     "nmad": 1.485,
+     "le90": 2.728,
+     "r2": -0.095
+    },
+    {
+     "technique": "nuth_kaab",
+     "rmse": 1.765,
+     "red": 20.464,
+     "nmad": 1.492,
+     "le90": 2.749,
+     "r2": -0.112
+    },
+    {
+     "technique": "physics",
+     "rmse": 1.769,
+     "red": 20.319,
+     "nmad": 1.496,
+     "le90": 2.757,
+     "r2": -0.116
+    },
+    {
+     "technique": "linear",
+     "rmse": 1.847,
+     "red": 16.785,
+     "nmad": 1.495,
+     "le90": 2.959,
+     "r2": -0.217
+    },
+    {
+     "technique": "kernel_ridge",
+     "rmse": 1.866,
+     "red": 15.934,
+     "nmad": 1.915,
+     "le90": 2.921,
+     "r2": -0.242
+    },
+    {
+     "technique": "idw",
+     "rmse": 1.868,
+     "red": 15.866,
+     "nmad": 1.477,
+     "le90": 3.017,
+     "r2": -0.244
+    },
+    {
+     "technique": "huber",
+     "rmse": 1.905,
+     "red": 14.164,
+     "nmad": 1.741,
+     "le90": 2.872,
+     "r2": -0.295
+    },
+    {
+     "technique": "lasso",
+     "rmse": 1.914,
+     "red": 13.793,
+     "nmad": 1.853,
+     "le90": 2.869,
+     "r2": -0.306
+    },
+    {
+     "technique": "ridge",
+     "rmse": 1.932,
+     "red": 12.959,
+     "nmad": 1.84,
+     "le90": 2.874,
+     "r2": -0.332
+    },
+    {
+     "technique": "physics_ridge",
+     "rmse": 1.934,
+     "red": 12.886,
+     "nmad": 1.84,
+     "le90": 2.875,
+     "r2": -0.334
+    },
+    {
+     "technique": "nearest",
+     "rmse": 2.002,
+     "red": 9.814,
+     "nmad": 1.618,
+     "le90": 3.264,
+     "r2": -0.43
+    },
+    {
+     "technique": "raw",
+     "rmse": 2.22,
+     "red": 0.0,
+     "nmad": 1.387,
+     "le90": 3.38,
+     "r2": -0.758
+    },
+    {
+     "technique": "cubic",
+     "rmse": 4.028,
+     "red": -81.471,
+     "nmad": 4.281,
+     "le90": 6.407,
+     "r2": -4.788
+    },
+    {
+     "technique": "spline",
+     "rmse": 4.943,
+     "red": -122.698,
+     "nmad": 6.5,
+     "le90": 7.11,
+     "r2": -7.717
+    }
+   ]
+  },
+  "frozen": {
+   "label": "Frozen strip (scored once)",
+   "n": 60000,
+   "rows": [
+    {
+     "technique": "lasso",
+     "rmse": 1.222,
+     "red": 45.493,
+     "nmad": 0.881,
+     "le90": 1.935,
+     "r2": 0.17
+    },
+    {
+     "technique": "kernel_ridge",
+     "rmse": 1.222,
+     "red": 45.481,
+     "nmad": 0.922,
+     "le90": 1.983,
+     "r2": 0.17
+    },
+    {
+     "technique": "ridge",
+     "rmse": 1.223,
+     "red": 45.439,
+     "nmad": 0.886,
+     "le90": 1.939,
+     "r2": 0.168
+    },
+    {
+     "technique": "physics_ridge",
+     "rmse": 1.223,
+     "red": 45.437,
+     "nmad": 0.886,
+     "le90": 1.938,
+     "r2": 0.168
+    },
+    {
+     "technique": "huber",
+     "rmse": 1.267,
+     "red": 43.486,
+     "nmad": 0.946,
+     "le90": 1.975,
+     "r2": 0.108
+    },
+    {
+     "technique": "reg_kriging",
+     "rmse": 1.272,
+     "red": 43.225,
+     "nmad": 1.166,
+     "le90": 1.971,
+     "r2": 0.1
+    },
+    {
+     "technique": "median_shift",
+     "rmse": 1.404,
+     "red": 37.349,
+     "nmad": 1.095,
+     "le90": 2.171,
+     "r2": -0.097
+    },
+    {
+     "technique": "nuth_kaab",
+     "rmse": 1.419,
+     "red": 36.672,
+     "nmad": 1.095,
+     "le90": 2.2,
+     "r2": -0.12
+    },
+    {
+     "technique": "physics",
+     "rmse": 1.419,
+     "red": 36.662,
+     "nmad": 1.095,
+     "le90": 2.2,
+     "r2": -0.121
+    },
+    {
+     "technique": "kriging_ok",
+     "rmse": 1.731,
+     "red": 22.766,
+     "nmad": 1.746,
+     "le90": 2.69,
+     "r2": -0.666
+    },
+    {
+     "technique": "idw",
+     "rmse": 1.809,
+     "red": 19.294,
+     "nmad": 1.907,
+     "le90": 2.807,
+     "r2": -0.82
+    },
+    {
+     "technique": "linear",
+     "rmse": 1.964,
+     "red": 12.379,
+     "nmad": 1.715,
+     "le90": 3.065,
+     "r2": -1.145
+    },
+    {
+     "technique": "raw",
+     "rmse": 2.241,
+     "red": 0.0,
+     "nmad": 1.095,
+     "le90": 3.408,
+     "r2": -1.794
+    },
+    {
+     "technique": "nearest",
+     "rmse": 2.905,
+     "red": -29.648,
+     "nmad": 2.229,
+     "le90": 5.17,
+     "r2": -3.696
+    },
+    {
+     "technique": "spline",
+     "rmse": 4.55,
+     "red": -103.03,
+     "nmad": 5.35,
+     "le90": 6.49,
+     "r2": -10.515
+    },
+    {
+     "technique": "cubic",
+     "rmse": 5.309,
+     "red": -136.911,
+     "nmad": 3.792,
+     "le90": 6.876,
+     "r2": -14.679
+    }
+   ]
+  },
+  "hills_to_plains": {
+   "label": "Hills to plains",
+   "n": 60000,
+   "rows": [
+    {
+     "technique": "physics",
+     "rmse": 1.917,
+     "red": 10.297,
+     "nmad": 1.439,
+     "le90": 3.072,
+     "r2": -0.337
+    },
+    {
+     "technique": "kernel_ridge",
+     "rmse": 1.931,
+     "red": 9.618,
+     "nmad": 1.947,
+     "le90": 3.119,
+     "r2": -0.357
+    },
+    {
+     "technique": "nuth_kaab",
+     "rmse": 1.935,
+     "red": 9.427,
+     "nmad": 1.407,
+     "le90": 3.087,
+     "r2": -0.363
+    },
+    {
+     "technique": "median_shift",
+     "rmse": 1.937,
+     "red": 9.367,
+     "nmad": 1.405,
+     "le90": 3.091,
+     "r2": -0.365
+    },
+    {
+     "technique": "reg_kriging",
+     "rmse": 2.107,
+     "red": 1.38,
+     "nmad": 1.112,
+     "le90": 2.462,
+     "r2": -0.616
+    },
+    {
+     "technique": "raw",
+     "rmse": 2.137,
+     "red": 0.0,
+     "nmad": 1.405,
+     "le90": 3.29,
+     "r2": -0.661
+    },
+    {
+     "technique": "physics_ridge",
+     "rmse": 2.222,
+     "red": -4.006,
+     "nmad": 2.079,
+     "le90": 2.657,
+     "r2": -0.797
+    },
+    {
+     "technique": "kriging_ok",
+     "rmse": 2.238,
+     "red": -4.728,
+     "nmad": 1.624,
+     "le90": 3.432,
+     "r2": -0.822
+    },
+    {
+     "technique": "idw",
+     "rmse": 2.334,
+     "red": -9.233,
+     "nmad": 1.633,
+     "le90": 3.576,
+     "r2": -0.982
+    },
+    {
+     "technique": "ridge",
+     "rmse": 2.352,
+     "red": -10.067,
+     "nmad": 2.076,
+     "le90": 2.652,
+     "r2": -1.013
+    },
+    {
+     "technique": "lasso",
+     "rmse": 3.045,
+     "red": -42.52,
+     "nmad": 2.111,
+     "le90": 2.648,
+     "r2": -2.374
+    },
+    {
+     "technique": "huber",
+     "rmse": 3.261,
+     "red": -52.634,
+     "nmad": 2.152,
+     "le90": 2.742,
+     "r2": -2.87
+    },
+    {
+     "technique": "nearest",
+     "rmse": 3.608,
+     "red": -68.834,
+     "nmad": 2.821,
+     "le90": 5.617,
+     "r2": -3.735
+    },
+    {
+     "technique": "linear",
+     "rmse": 3.623,
+     "red": -69.567,
+     "nmad": 2.782,
+     "le90": 5.578,
+     "r2": -3.777
+    },
+    {
+     "technique": "cubic",
+     "rmse": 4.096,
+     "red": -91.7,
+     "nmad": 3.104,
+     "le90": 6.151,
+     "r2": -5.105
+    },
+    {
+     "technique": "spline",
+     "rmse": 5.802,
+     "red": -171.53,
+     "nmad": 2.305,
+     "le90": 7.891,
+     "r2": -11.248
+    }
+   ]
+  },
+  "plains_to_hills": {
+   "label": "Plains to hills",
+   "n": 41275,
+   "rows": [
+    {
+     "technique": "kernel_ridge",
+     "rmse": 1.272,
+     "red": 52.665,
+     "nmad": 1.034,
+     "le90": 1.984,
+     "r2": 0.116
+    },
+    {
+     "technique": "lasso",
+     "rmse": 1.356,
+     "red": 49.534,
+     "nmad": 1.036,
+     "le90": 2.037,
+     "r2": -0.004
+    },
+    {
+     "technique": "physics_ridge",
+     "rmse": 1.358,
+     "red": 49.464,
+     "nmad": 1.038,
+     "le90": 2.06,
+     "r2": -0.007
+    },
+    {
+     "technique": "ridge",
+     "rmse": 1.359,
+     "red": 49.394,
+     "nmad": 1.04,
+     "le90": 2.059,
+     "r2": -0.01
+    },
+    {
+     "technique": "huber",
+     "rmse": 1.521,
+     "red": 43.378,
+     "nmad": 1.091,
+     "le90": 2.303,
+     "r2": -0.264
+    },
+    {
+     "technique": "median_shift",
+     "rmse": 1.702,
+     "red": 36.638,
+     "nmad": 1.12,
+     "le90": 2.628,
+     "r2": -0.583
+    },
+    {
+     "technique": "nuth_kaab",
+     "rmse": 1.714,
+     "red": 36.215,
+     "nmad": 1.116,
+     "le90": 2.639,
+     "r2": -0.604
+    },
+    {
+     "technique": "physics",
+     "rmse": 1.714,
+     "red": 36.192,
+     "nmad": 1.116,
+     "le90": 2.64,
+     "r2": -0.606
+    },
+    {
+     "technique": "reg_kriging",
+     "rmse": 1.799,
+     "red": 33.032,
+     "nmad": 1.584,
+     "le90": 2.92,
+     "r2": -0.769
+    },
+    {
+     "technique": "kriging_ok",
+     "rmse": 1.984,
+     "red": 26.144,
+     "nmad": 1.575,
+     "le90": 3.399,
+     "r2": -1.151
+    },
+    {
+     "technique": "idw",
+     "rmse": 2.264,
+     "red": 15.712,
+     "nmad": 1.85,
+     "le90": 3.813,
+     "r2": -1.802
+    },
+    {
+     "technique": "raw",
+     "rmse": 2.686,
+     "red": 0.0,
+     "nmad": 1.12,
+     "le90": 3.849,
+     "r2": -2.944
+    },
+    {
+     "technique": "linear",
+     "rmse": 2.726,
+     "red": -1.492,
+     "nmad": 2.317,
+     "le90": 4.788,
+     "r2": -3.062
+    },
+    {
+     "technique": "nearest",
+     "rmse": 2.856,
+     "red": -6.319,
+     "nmad": 2.418,
+     "le90": 4.928,
+     "r2": -3.458
+    },
+    {
+     "technique": "cubic",
+     "rmse": 4.44,
+     "red": -65.285,
+     "nmad": 3.464,
+     "le90": 6.504,
+     "r2": -9.774
+    },
+    {
+     "technique": "spline",
+     "rmse": 4.63,
+     "red": -72.368,
+     "nmad": 4.04,
+     "le90": 6.891,
+     "r2": -10.717
+    }
+   ]
+  }
+ },
+ "bootstrap": {
+  "reference": "kriging_ok",
+  "rows": [
+   {
+    "technique": "reg_kriging",
+    "rmse": 1.446,
+    "delta": -0.3,
+    "lo": -0.383,
+    "hi": -0.199,
+    "p": 0.015,
+    "sig": true
+   },
+   {
+    "technique": "kriging_ok",
+    "rmse": 1.746,
+    "delta": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "p": 1.0,
+    "sig": false
+   },
+   {
+    "technique": "median_shift",
+    "rmse": 1.752,
+    "delta": 0.006,
+    "lo": -0.057,
+    "hi": 0.073,
+    "p": 1.0,
+    "sig": false
+   },
+   {
+    "technique": "nuth_kaab",
+    "rmse": 1.765,
+    "delta": 0.02,
+    "lo": -0.045,
+    "hi": 0.086,
+    "p": 1.0,
+    "sig": false
+   },
+   {
+    "technique": "physics",
+    "rmse": 1.769,
+    "delta": 0.023,
+    "lo": -0.042,
+    "hi": 0.089,
+    "p": 1.0,
+    "sig": false
+   },
+   {
+    "technique": "linear",
+    "rmse": 1.847,
+    "delta": 0.102,
+    "lo": 0.06,
+    "hi": 0.141,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "kernel_ridge",
+    "rmse": 1.866,
+    "delta": 0.12,
+    "lo": 0.042,
+    "hi": 0.195,
+    "p": 0.028,
+    "sig": false
+   },
+   {
+    "technique": "idw",
+    "rmse": 1.868,
+    "delta": 0.122,
+    "lo": 0.097,
+    "hi": 0.15,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "huber",
+    "rmse": 1.905,
+    "delta": 0.16,
+    "lo": 0.077,
+    "hi": 0.243,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "lasso",
+    "rmse": 1.914,
+    "delta": 0.168,
+    "lo": 0.08,
+    "hi": 0.253,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "ridge",
+    "rmse": 1.932,
+    "delta": 0.186,
+    "lo": 0.089,
+    "hi": 0.285,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "physics_ridge",
+    "rmse": 1.934,
+    "delta": 0.188,
+    "lo": 0.09,
+    "hi": 0.288,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "nearest",
+    "rmse": 2.002,
+    "delta": 0.256,
+    "lo": 0.205,
+    "hi": 0.308,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "raw",
+    "rmse": 2.22,
+    "delta": 0.474,
+    "lo": 0.402,
+    "hi": 0.551,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "cubic",
+    "rmse": 4.028,
+    "delta": 2.283,
+    "lo": 2.127,
+    "hi": 2.428,
+    "p": 0.015,
+    "sig": false
+   },
+   {
+    "technique": "spline",
+    "rmse": 4.943,
+    "delta": 3.198,
+    "lo": 3.086,
+    "hi": 3.311,
+    "p": 0.015,
+    "sig": false
+   }
+  ]
+ },
+ "techniques": [
+  {
+   "id": "raw",
+   "group": "baseline",
+   "description": "No correction: the CartoDEM as supplied.",
+   "seconds_per_fold": 0.2
+  },
+  {
+   "id": "median_shift",
+   "group": "baseline",
+   "description": "Subtract one constant, the median training error.",
+   "seconds_per_fold": 0.2
+  },
+  {
+   "id": "idw",
+   "group": "interp",
+   "description": "Inverse-distance weighting of nearby errors.",
+   "seconds_per_fold": 0.5
+  },
+  {
+   "id": "nearest",
+   "group": "interp",
+   "description": "Error of the nearest training point.",
+   "seconds_per_fold": 0.3
+  },
+  {
+   "id": "linear",
+   "group": "interp",
+   "description": "Linear interpolation of the error surface.",
+   "seconds_per_fold": 4.1
+  },
+  {
+   "id": "cubic",
+   "group": "interp",
+   "description": "Cubic interpolation of the error surface.",
+   "seconds_per_fold": 4.5
+  },
+  {
+   "id": "spline",
+   "group": "interp",
+   "description": "Thin-plate spline interpolation of the error surface.",
+   "seconds_per_fold": 5.2
+  },
+  {
+   "id": "kriging_ok",
+   "group": "interp",
+   "description": "Ordinary kriging with a fitted variogram.",
+   "seconds_per_fold": 9.3
+  },
+  {
+   "id": "nuth_kaab",
+   "group": "physics",
+   "description": "Co-registration model: shift plus a slope-aspect term.",
+   "seconds_per_fold": 0.3
+  },
+  {
+   "id": "physics",
+   "group": "physics",
+   "description": "Levenberg-Marquardt fit of shift, slope-aspect and canopy terms, with noise-weighted Huber reweighting.",
+   "seconds_per_fold": 0.3
+  },
+  {
+   "id": "ridge",
+   "group": "residual",
+   "description": "Ridge regression of the error on terrain, optical and radar features (Cholesky/SVD solve).",
+   "seconds_per_fold": 3.3
+  },
+  {
+   "id": "huber",
+   "group": "residual",
+   "description": "Robust regression by iteratively reweighted least squares.",
+   "seconds_per_fold": 21.6
+  },
+  {
+   "id": "lasso",
+   "group": "residual",
+   "description": "L1-penalised regression by coordinate descent.",
+   "seconds_per_fold": 4.4
+  },
+  {
+   "id": "kernel_ridge",
+   "group": "residual",
+   "description": "Kernel ridge with a Nystrom approximation (300 landmarks).",
+   "seconds_per_fold": 22.6
+  },
+  {
+   "id": "physics_ridge",
+   "group": "residual",
+   "description": "Physics terms first, then ridge on what the physics leaves over.",
+   "seconds_per_fold": 2.8
+  },
+  {
+   "id": "reg_kriging",
+   "group": "residual",
+   "description": "Physics + ridge, then kriging of the remaining residual, scaled by a data-driven shrink factor.",
+   "seconds_per_fold": 12.4
+  }
+ ],
+ "selected": "reg_kriging",
+ "selection_rule": "Lowest pooled outer-CV RMSE among non-baseline Maths techniques. The frozen strip is not used to choose.",
+ "split": {
+  "strips": [
+   {
+    "id": 0,
+    "rows": 101390,
+    "role": "train"
+   },
+   {
+    "id": 1,
+    "rows": 165038,
+    "role": "train"
+   },
+   {
+    "id": 2,
+    "rows": 283539,
+    "role": "frozen test"
+   },
+   {
+    "id": 3,
+    "rows": 168561,
+    "role": "train"
+   },
+   {
+    "id": 4,
+    "rows": 138328,
+    "role": "train"
+   }
+  ]
+ },
+ "ml": null
+}

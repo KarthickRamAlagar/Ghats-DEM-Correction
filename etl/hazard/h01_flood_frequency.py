@@ -35,7 +35,10 @@ def main() -> None:
     out = config.DATA_FINAL / "hazard"
     out.mkdir(parents=True, exist_ok=True)
     scenes = ff.list_scenes(gfm)
-    log.info(f"{len(scenes)} flood-extent files; {sum(s['exclusion'] is not None for s in scenes)} with a matching exclusion layer")
+    by = {k: sum(s["paired_by"] == k for s in scenes) for k in ("items.csv", "name", "none")}
+    log.info(f"{len(scenes)} flood-extent files; exclusion layer paired by items.csv {by['items.csv']}, by name {by['name']}, none {by['none']}")
+    if by["none"] > 0.05 * len(scenes):
+        log.warning(f"{by['none']} scenes have NO exclusion layer: excluded pixels (shadow, dense vegetation) count as valid dry land there, which lowers flood frequency")
     if not scenes:
         raise SystemExit("no flood-extent files under data/external/flood_observed/gfm/ensemble_flood_extent")
     anomaly = {}
