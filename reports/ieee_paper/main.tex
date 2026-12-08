@@ -1,0 +1,474 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\title{Datum-Aware Statistical Correction of CartoDEM Elevation Error over Tamil Nadu Using ICESat-2 Laser Heights}
+
+\author{
+\IEEEauthorblockN{Karthikeyan R}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Bengaluru, India \\
+bl.sc.p2dsc26034@bl.students.amrita.in}
+\and
+\IEEEauthorblockN{Fahad J}
+\IEEEauthorblockA{\textit{Amrita School of Computing} \\
+\textit{Amrita Vishwa Vidyapeetham}\\
+Bengaluru, India \\
+bl.sc.p2dsc26009@bl.students.amrita.edu.in}
+}
+
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+CartoDEM is India's national 30\,m digital elevation model (DEM) and is often the first input to flood mapping and exposure counts. Its vertical error, however, is neither constant nor small. We measured it against 856,856 ICESat-2 ATL08 terrain heights over Tamil Nadu and found a root mean square error (RMSE) of 2.22\,m after gross outliers were removed, a smooth tilt of a few metres across the state, and a much wider spread on slopes above 5$^\circ$. This paper corrects that error with mathematical models only, without machine-learning libraries. We compared sixteen techniques on the same points: constant shift, six spatial interpolators, Nuth--K\"a\"ab co-registration, a canopy-aware physics model fitted by Levenberg--Marquardt, ridge, Huber, lasso, kernel ridge and regression-kriging. We then propose a datum-aware regression-kriging model (\textit{datum\_rk}). It uses the differences between CartoDEM and three independent DEMs (Copernicus GLO-30, AW3D30, NASADEM), together with a fitted geoid plane, uncertainty weights from ATL08 and kriging of the residuals. All models were scored on latitude strips with a 5\,km buffer, and one frozen strip was scored only once. On the frozen strip, \textit{datum\_rk} reduced RMSE from 2.241\,m to 0.804\,m (64.1\,\%), and $R^2$ rose from $-1.79$ to 0.64. In spatial cross-validation, RMSE fell from 2.220\,m to 0.980\,m, which beats a constant shift by 0.772\,m (95\,\% block-bootstrap interval $-0.889$ to $-0.608$\,m). Most of the gain came from handling the datum and from the companion DEMs, not from model complexity.
+\end{abstract}
+
+\begin{IEEEkeywords}
+digital elevation model, CartoDEM, ICESat-2, regression-kriging, ridge regression, spatial cross-validation, geoid, Tamil Nadu
+\end{IEEEkeywords}
+
+% =====================================================================
+\section{Introduction}
+
+A DEM is rarely the final product. Flood extents, drainage networks, landslide susceptibility maps and relief budgets are all computed from it, and every one of them carries the DEM's height error forward. In India the usual DEM is CartoDEM, produced by ISRO and NRSC from Cartosat-1 stereo pairs at 30\,m spacing. Published checks against GNSS and spaceborne lidar report errors of several metres, and the errors grow on steep and forested ground \cite{bhardwaj2024,preety2022,jain2018}.
+
+A few metres matter. In a delta such as the Cauvery, a 2\,m bias moves the edge of a flood scenario by kilometres. A slope-dependent error can send water the wrong way out of a valley. Even a constant offset matters, because exposure tables built on different DEMs stop agreeing with each other.
+
+NASA's ICESat-2 mission offers a way to measure this error. Its ATL08 product gives terrain heights along ground tracks with decimetre-level precision on open ground \cite{neuenschwander2019}. Wherever a track crosses Tamil Nadu, the signed error $\Delta Z = Z_{\text{ref}} - Z_{\text{raw}}$ is known exactly. The open question is how to predict $\Delta Z$ between the tracks, where no laser height exists.
+
+Earlier work answers this in two ways. Interpolators such as inverse distance weighting (IDW) and kriging spread the known errors in space \cite{shepard1968,matheron1963}. Recent studies train random forests or neural networks on terrain and land-cover features \cite{ouyang2023,xu2024,li2022srtm,narin2024}. Both groups usually validate on random splits, which is known to overstate accuracy when neighbouring points are correlated \cite{roberts2017}. Few of them test CartoDEM, and almost none deal with the fact that CartoDEM and the global DEMs are not on the same vertical datum.
+
+We take a different route. Every model in this study is an explicit mathematical estimator with a closed form or a small iterative solver. Every coefficient can be read and checked. We test each model on ground it has never seen.
+
+The contributions are:
+\begin{enumerate}
+\item A golden dataset of 856,856 ATL08 points over Tamil Nadu. At each point it stores CartoDEM, three companion DEMs, terrain derivatives, land cover, canopy height and Sentinel-2 indices on one 1-arc-second grid, with the source and checksum of every input recorded.
+\item A same-points comparison of sixteen correction techniques, from a constant shift to regression-kriging, all written from their equations with NumPy and SciPy.
+\item \textit{datum\_rk}, a weighted ridge model with residual kriging. It treats the companion-DEM difference and the geoid tilt in one linear system, so the datum surface is estimated rather than ignored.
+\item A strict validation protocol: latitude strips with a 5\,km buffer, inner 10\,km block folds for tuning, a frozen strip scored once, hills-to-plains transfer tests, and paired block bootstrap tests with Holm correction.
+\end{enumerate}
+
+Section~\ref{sec:related} reviews related work. Section~\ref{sec:data} describes the study area and the data. Section~\ref{sec:method} sets out the models and the validation design. Section~\ref{sec:results} reports the results. Section~\ref{sec:discussion} discusses them and lists the limitations, and Section~\ref{sec:conclusion} concludes.
+
+% =====================================================================
+\section{Related Work}\label{sec:related}
+
+\subsection{Review protocol}
+We followed the PRISMA 2020 reporting guideline \cite{page2021}. IEEE Xplore, Scopus and Web of Science were searched with combinations of \textit{DEM}, \textit{vertical accuracy}, \textit{error correction}, \textit{ICESat-2}, \textit{CartoDEM} and \textit{co-registration}, and Google Scholar and the reference lists of key papers were also checked. A study was kept if it reported vertical error against an independent reference, or proposed a method to reduce that error. Fig.~\ref{fig:prisma} shows the selection flow. Sixteen studies were retained; Table~\ref{tab:review} summarises them.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.92\columnwidth]{fig1_prisma.png}
+\caption{PRISMA 2020 flow of the literature selection.}
+\label{fig:prisma}
+\end{figure}
+
+\subsection{Accuracy of CartoDEM and global DEMs}
+Three Indian studies set the baseline for CartoDEM. Jain \textit{et al.} compared SRTM-GL1, ASTER GDEM-V2, AW3D30 and CartoDEM-V3.1 with dual-frequency GNSS in the lower Tapi basin \cite{jain2018}. Preety \textit{et al.} assessed public DEMs against DGPS and proposed an enhancement step \cite{preety2022}. Bhardwaj \textit{et al.} checked CartoDEM against ICESat-2 and GEDI over plains in Punjab \cite{bhardwaj2024}. All three measure the error; none of them predicts it at unsampled locations. At the global scale, Uuemaa \textit{et al.} \cite{uuemaa2020}, Guth and Geoffroy \cite{guth2021} and Li \textit{et al.} \cite{li2022global} rank the free 30\,m DEMs. Copernicus GLO-30 is generally the most accurate of them, and the ranking changes with terrain.
+
+\subsection{Correction methods}
+The oldest correction is co-registration. Nuth and K\"a\"ab showed that a horizontal shift between two DEMs leaves a height difference that follows the cosine of terrain aspect, and they solved for the shift analytically \cite{nuth2011}. Bias-removed global products came next. MERIT removed several error components from SRTM and AW3D \cite{yamazaki2017}. CoastalDEM trained a neural network on lidar to correct SRTM near coasts \cite{kulp2018}. FABDEM used random forests to strip trees and buildings from Copernicus heights \cite{hawker2022}. More recent studies apply random forests and ensembles to SRTM and other DEMs with ICESat-2 or GEDI as the target \cite{ouyang2023,xu2024,li2022srtm,narin2024,meadows2021}.
+
+\begin{table*}[!t]
+\centering
+\caption{Summary of the reviewed studies}
+\label{tab:review}
+\footnotesize
+\begin{tabular}{@{}P{0.6cm}P{3.0cm}P{3.6cm}P{4.2cm}P{5.0cm}@{}}
+\toprule
+Ref. & Region & DEM(s) and reference & Approach & Gap relative to this work \\
+\midrule
+\cite{jain2018} & Lower Tapi basin, India & SRTM, GDEM, AW3D30, CartoDEM vs GNSS & Accuracy assessment & No prediction between survey points \\
+\cite{preety2022} & India & Public DEMs vs DGPS & Assessment and enhancement & Local survey reference; no spatial test \\
+\cite{bhardwaj2024} & Moga, Punjab & CartoDEM vs ICESat-2, GEDI & Accuracy assessment & Plains only; no correction model \\
+\cite{uuemaa2020} & Global sample & Six global DEMs & Vertical accuracy comparison & CartoDEM not included \\
+\cite{guth2021} & Several countries & 1-arc-second DEMs vs lidar, ICESat-2 & Comparison & No correction \\
+\cite{li2022global} & China & Copernicus, NASADEM, AW3D30 vs ICESat-2 & Terrain-wise comparison & No correction; datum handled outside the model \\
+\cite{nuth2011} & Glaciers & DEM pairs & Analytic shift and bias fit & Geometry only; no terrain or canopy terms \\
+\cite{yamazaki2017} & Global & SRTM, AW3D & Multi-error removal (MERIT) & Not CartoDEM; global, not regional \\
+\cite{kulp2018} & Global coasts & SRTM vs lidar & Neural network (CoastalDEM) & Black box; coastal only \\
+\cite{hawker2022} & Global & Copernicus GLO-30 & Random forest (FABDEM) & Not CartoDEM; non-commercial licence \\
+\cite{meadows2021} & New Zealand & Free DEMs vs lidar & Machine-learning comparison & Not CartoDEM \\
+\cite{ouyang2023} & China & SRTM & Ensemble machine learning & Random or non-spatial validation \\
+\cite{li2022srtm} & Forested China & SRTM vs ICESat-2 & Vegetation-class correction & Forest-specific; no datum term \\
+\cite{xu2024} & Chongqing, China & Five DEMs vs ICESat-2 & Random forest & Learned model, limited interpretability \\
+\cite{narin2024} & Several regions & Global DEMs vs GEDI, ICESat-2 & Data-driven correction & Not CartoDEM \\
+\cite{neuenschwander2019} & Global & ATL08 product & Reference-height algorithm & Defines the reference used here \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Research gaps}
+Four gaps stand out in Table~\ref{tab:review}.
+\textbf{G1:} most correction studies validate on random splits, which hides the loss of accuracy on new ground \cite{roberts2017,meyer2019}.
+\textbf{G2:} few compare a fitted correction with a plain constant shift and with interpolation on the same points, so the real gain over a trivial fix is not known.
+\textbf{G3:} the vertical datum is usually handled outside the model, if at all. Over a whole state the geoid undulation changes by metres, and that change leaks into every feature built from the difference between two DEMs.
+\textbf{G4:} CartoDEM in particular has been assessed but not corrected with an explicit, reproducible model.
+
+% =====================================================================
+\section{Study Area and Data}\label{sec:data}
+
+\subsection{Study area}
+The region is the state of Tamil Nadu (76.18--80.40$^\circ$E, 8.03--13.62$^\circ$N), with the geoBoundaries ADM1 outline and a 0.05$^\circ$ buffer. It spans the Nilgiris and the Western Ghats in the west, the Javadi, Shevaroy and Kolli hills of the Eastern Ghats in the north, the flat Cauvery delta, and the Coromandel coast. The state was processed as twenty 1$^\circ\times$1$^\circ$ tiles on a shared 1-arc-second grid. Fig.~\ref{fig:area} maps the median raw error in 0.05$^\circ$ cells.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_study_area.png}
+\caption{Median CartoDEM error per 0.05$^\circ$ cell over Tamil Nadu, with the five latitude strips used for validation. Strip 2 is the frozen test strip.}
+\label{fig:area}
+\end{figure}
+
+\subsection{Datasets}
+Table~\ref{tab:data} lists the inputs. ATL08 terrain heights from October 2018 to October 2026 serve as the reference. We kept a point only if it came from a strong beam, had at least 50 terrain photons, had a terrain uncertainty of 20\,m or less, and fell between $-100$ and 3000\,m. CartoDEM is the map being corrected. Copernicus GLO-30, AW3D30 and NASADEM enter only as differences from CartoDEM. FABDEM was planned but left out because only 3 of the 20 tiles finished downloading.
+
+\begin{table}[!t]
+\centering
+\caption{Datasets used}
+\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}P{2.2cm}P{1.9cm}P{3.6cm}@{}}
+\toprule
+Dataset & Provider & Role \\
+\midrule
+ICESat-2 ATL08 & NASA & Reference terrain height $Z_{\text{ref}}$ \\
+CartoDEM v3 (30\,m) & ISRO/NRSC & Map to correct, $Z_{\text{raw}}$ \\
+Copernicus GLO-30 & ESA/Airbus & Companion DEM (difference) \\
+AW3D30 & JAXA & Companion DEM (difference) \\
+NASADEM & NASA & Companion DEM (difference) \\
+ESA WorldCover 2021 & ESA & Land-cover fractions \\
+Canopy height & GLAD/ETH & Vegetation bias term \\
+Sentinel-2 L2A & ESA & Dry-season bands, NDVI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Golden dataset}
+Each input was saved untouched with a record of its URL, date and SHA-256 hash, then resampled to the common grid and sampled bilinearly at every ATL08 point. The result is one Parquet table with one row per laser point. It holds 856,856 rows. Gross outliers, meaning points whose error lies more than five robust standard deviations from the median, were flagged rather than deleted: 60,151 points, or 7.02\,\%. They are excluded from fitting and scoring. ATL08 columns such as the canopy height, the height uncertainty and the reference itself were never allowed into the feature matrix; a unit test enforces this.
+
+% =====================================================================
+\section{Methodology}\label{sec:method}
+
+Fig.~\ref{fig:arch} shows the full chain. The model never predicts height directly. It predicts the error and adds it back:
+\begin{equation}
+\Delta Z = Z_{\text{ref}} - Z_{\text{raw}}, \qquad Z_{\text{corr}} = Z_{\text{raw}} + \widehat{\Delta Z}.
+\end{equation}
+CartoDEM is already close to the ground almost everywhere, so learning only the error is easier and safer than learning the whole surface.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig2_architecture.png}
+\caption{Architecture of the correction system, from raw satellite products to the corrected DEM and its downstream flood use.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Baselines and interpolators}
+The \textit{median shift} subtracts one number, the median training error. IDW estimates the error at $x$ as $\sum_i w_i e_i / \sum_i w_i$ with $w_i = d_i^{-p}$ \cite{shepard1968}. We also ran nearest neighbour, linear and cubic Delaunay interpolation and a thin-plate spline. Ordinary kriging solves, for each prediction point,
+\begin{equation}
+\begin{bmatrix} \Gamma & \mathbf{1} \\ \mathbf{1}^\top & 0 \end{bmatrix}
+\begin{bmatrix} \boldsymbol{\lambda} \\ \mu \end{bmatrix} =
+\begin{bmatrix} \boldsymbol{\gamma}(x) \\ 1 \end{bmatrix},
+\end{equation}
+where $\Gamma$ holds the variogram between neighbours \cite{matheron1963}. Spherical, exponential and Gaussian variograms were fitted by weighted least squares, and the best of the three was kept \cite{cressie1985}. All interpolated values were clipped to the training error range, because splines extrapolate badly.
+
+\subsection{Physics terms}
+A horizontal misregistration $(\delta_x,\delta_y)$ between the DEM and the laser track produces a height error proportional to the terrain gradient \cite{nuth2011}. Canopy adds a bias when the stereo sensor sees treetops. We therefore model
+\begin{equation}
+\Delta Z = \delta_x g_x + \delta_y g_y + \delta_z - f\,H_c, \qquad 0 \le f \le 1,
+\end{equation}
+where $g_x, g_y$ are the east and north gradients and $H_c$ is canopy height. The fit uses bounded Levenberg--Marquardt \cite{levenberg1944,marquardt1963}. The noise grows with slope, so the weights are $1/(a + b\tan\theta)^2$, with $a$ and $b$ refitted from binned residuals, and Huber reweighting is applied at each outer step. As a solver check, the shift is also fitted in its polar form $a\cos(b-\psi)\tan\theta + c$; both forms must reach the same optimum.
+
+\subsection{Regularised regression}
+With the standardised feature matrix $X$, weights $W$ and target $\mathbf{y}=\Delta Z$, ridge regression has the closed form \cite{hoerl1970}
+\begin{equation}
+\hat{\boldsymbol\beta} = (X^\top W X + \lambda I)^{-1} X^\top W \mathbf{y},
+\label{eq:ridge}
+\end{equation}
+which we solve by Cholesky factorisation, with SVD as a check. Huber regression uses iteratively reweighted least squares with $\delta = 1.345 \times 1.4826 \times \text{MAD}$ \cite{huber1964}. Lasso uses coordinate descent with the soft-threshold $S(z,\lambda) = \operatorname{sign}(z)\max(|z|-\lambda,0)$ \cite{tibshirani1996,friedman2010}. Kernel ridge uses a Gaussian kernel with 300 Nystr\"om landmarks \cite{williams2001}. Features with too many missing values, constant features, and features with a variance inflation factor above 20 were removed using training rows only. The penalty $\lambda$ was chosen on inner folds.
+
+\subsection{Regression-kriging}
+Regression-kriging splits the error into a trend and a spatially correlated residual \cite{hengl2004}:
+\begin{equation}
+\widehat{\Delta Z}(x) = \hat{\boldsymbol\beta}^\top \boldsymbol\phi(x) + s \sum_i \lambda_i(x)\, r_i .
+\label{eq:rk}
+\end{equation}
+The trend comes from the physics terms plus ridge. The residuals $r_i$ are kriged, and the result is multiplied by a shrink factor $s \in [0,1]$. We set $s$ to the lower 95\,\% bound of the gain that kriging gave on inner folds. The kriging term can therefore only be weakened or switched off, never inflated.
+
+\subsection{Proposed model: datum\_rk}
+While building the golden dataset we found that CartoDEM heights in this table are about 91\,m lower than the orthometric DEMs. NASADEM minus CartoDEM averages 91.1\,m and Copernicus minus CartoDEM 92.9\,m. CartoDEM and ATL08 therefore share an ellipsoidal datum here, and the companions sit on the geoid. The gap is the geoid undulation $N$, which varies smoothly across the state:
+\begin{equation}
+h = H + N(\varphi,\lambda), \qquad N \approx N_0 + a\,x + b\,y .
+\end{equation}
+The golden table has no per-point geoid value, so we let the model estimate the plane. The feature vector of \textit{datum\_rk} is
+\begin{equation}
+\begin{split}
+\boldsymbol\phi(x) = \big(&Z_{\text{Cop}}-Z_{\text{raw}},\ Z_{\text{AW}}-Z_{\text{raw}},\ Z_{\text{NASA}}-Z_{\text{raw}},\\
+&x,\ y,\ \log h,\ \log\theta,\ \log\text{TRI},\ t,\ H_c,\ \text{NDVI}\big),
+\end{split}
+\end{equation}
+where $x, y$ are sinusoidal-projection kilometres, TRI is terrain ruggedness and $t$ is tree share. Because the differences and the position terms sit in one linear model, the fitted plane removes the geoid tilt. What remains of each difference is the real disagreement between two independent maps of the same ground. In a 10,000-row study, the Copernicus difference alone gave a negative $R^2$ and position alone gave about zero, yet the two together reached about 0.6 before kriging.
+
+Laser points are not equally reliable. Each training row is weighted by its ATL08 terrain uncertainty $u$:
+\begin{equation}
+w_i = \frac{1}{0.3^2 + u_i^2},
+\end{equation}
+rescaled to median 1 and clipped to $[0.1, 10]$. The term $u$ is used only as a weight. It is never a feature, because it does not exist away from the laser tracks. The trend is fitted with (\ref{eq:ridge}), and the residuals are kriged and shrunk as in (\ref{eq:rk}). Every part of the prediction (companion difference, datum plane, terrain, vegetation, kriged residual) is an exact additive share of the correction, so each corrected height can be explained term by term.
+
+We state one fact plainly: \textit{datum\_rk} was added after the first full evaluation, once regression-kriging had reached only $R^2 = 0.25$. Its features were chosen while looking at the latitude strips. We report it as a post-hoc model, scored on the same folds and the same frozen strip as the other fifteen techniques.
+
+\subsection{Validation design}
+The area was cut into five latitude strips of equal width (Fig.~\ref{fig:area}). Before any model was scored, we fixed a rule for the frozen strip: it is the strip whose median slope is closest to the state median. That was strip 2, with 283,539 rows. It was never used for fitting, tuning or model choice. The other four strips form the outer cross-validation (CV) folds, with a 5\,km buffer removed around each test strip. Tuning of $\lambda$, the Huber $\delta$, the kernel width and $s$ used inner folds of whole 10\,km blocks only. Each fit used up to 40,000 training rows, and up to 60,000 rows were scored per fold. The winner was fixed in advance as the lowest pooled outer-CV RMSE.
+
+Two transfer tests replace a west--east split. In the first, models trained on hills ($Z_{\text{raw}} \ge 300$\,m) are scored on plains; the second runs in the opposite direction.
+
+\subsection{Metrics and significance}
+With residual $e = \Delta Z - \widehat{\Delta Z}$ we report
+\begin{align}
+\text{RMSE} &= \sqrt{\tfrac{1}{N}\textstyle\sum e_i^2}, \\
+\text{NMAD} &= 1.4826\cdot\operatorname{median}|e_i - \operatorname{median}(e)|, \\
+\text{LE90} &= P_{90}(|e|), \qquad R^2 = 1 - \text{RMSE}^2/\operatorname{Var}(\Delta Z),
+\end{align}
+following the robust-statistics practice of H\"ohle and H\"ohle \cite{hohle2009}. Nearby points are not independent, so a $t$-test over points would overstate certainty. We used a paired block bootstrap over 10\,km blocks \cite{kunsch1989} and corrected the resulting $p$-values with Holm's step-down procedure \cite{holm1979}. Prediction intervals are split-conformal at 90\,\%, computed per slope and roughness class \cite{lei2018}.
+
+% =====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{What the raw error looks like}
+Fig.~\ref{fig:dist} shows the distribution of $\Delta Z$. Over all 856,856 points the median is $-1.61$\,m and the NMAD is 1.43\,m, but the RMSE is 59.4\,m. A long left tail drives that number: the first percentile is $-338$\,m. The tail sits almost entirely on steep ground. Below 2$^\circ$ of slope the median error is $-1.48$\,m; between 10$^\circ$ and 15$^\circ$ it is $-62.5$\,m; above 45$^\circ$ it is $-233$\,m. These are most likely stereo-matching failures in shadowed hill terrain, and they are what the outlier flag removes. After flagging, 796,705 points remain, with mean $-1.55$\,m, standard deviation 1.57\,m, RMSE 2.21\,m and LE90 3.37\,m. CartoDEM therefore sits about 1.5\,m above the laser ground almost everywhere, with a spread of the same size around that offset.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_error_distribution.png}
+\caption{Distribution of the raw CartoDEM error over all 856,856 points (log scale; values beyond $\pm$30\,m are stacked in the end bins). After flagging gross outliers ($n=796{,}705$): median $-1.50$\,m, NMAD 1.29\,m, RMSE 2.21\,m, LE90 3.37\,m.}
+\label{fig:dist}
+\end{figure}
+
+The empirical variogram (Fig.~\ref{fig:vario}), computed on all points, rises from about 1,000\,m$^2$ at short lags to a plateau near 2,000\,m$^2$ between 150 and 260\,km, then climbs again. The second rise is the large-scale trend that the datum plane is meant to absorb. Because the error stays correlated well beyond 5\,km, the CV scores may still be slightly optimistic. We report this rather than hide it.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_variogram.png}
+\caption{Empirical semivariogram of the raw error (all points) against the 5\,km CV buffer.}
+\label{fig:vario}
+\end{figure}
+
+\subsection{How good are the companion DEMs?}
+Table~\ref{tab:dems} compares the four DEMs on the same 796,705 points, after removing each map's median offset and a fitted tilt plane, so that only the shape of the error is compared. Copernicus is the closest to the laser ground (RMSE 1.145\,m). CartoDEM falls between AW3D30 and NASADEM. Fig.~\ref{fig:dems} breaks the numbers down by slope. On flat ground the four maps differ by less than 0.5\,m. On slopes above 15$^\circ$, CartoDEM's RMSE reaches 3.58\,m while AW3D30's is 2.07\,m. The companions disagree with CartoDEM in exactly the places where CartoDEM is weakest, which is why their differences carry information.
+
+\begin{table}[!t]
+\centering
+\caption{Accuracy of each DEM against ATL08 after removing offset and tilt (796,705 common points)}
+\label{tab:dems}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+DEM & Median offset (m) & RMSE (m) & NMAD (m) & LE90 (m) \\
+\midrule
+CartoDEM & $-1.50$ & 1.484 & 1.244 & 2.235 \\
+Copernicus GLO-30 & $-94.59$ & \textbf{1.145} & \textbf{0.875} & \textbf{1.690} \\
+AW3D30 & $-95.03$ & 1.395 & 1.240 & 2.185 \\
+NASADEM & $-92.50$ & 1.619 & 1.546 & 2.612 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_dem_accuracy.png}
+\caption{RMSE of each DEM by slope class after removing offset and tilt.}
+\label{fig:dems}
+\end{figure}
+
+\subsection{Comparison of the techniques}
+Table~\ref{tab:race} and Fig.~\ref{fig:race} give the scores of all techniques. Among the sixteen pre-declared techniques, regression-kriging had the lowest pooled CV RMSE (1.446\,m, $R^2 = 0.255$), so by the declared rule it was the pre-registered winner. A constant shift reached 1.752\,m. Nuth--K\"a\"ab and the physics model added almost nothing on top of the shift (1.765 and 1.769\,m). The fitted horizontal shift is small on this terrain, and canopy is sparse over most of the state. The cubic interpolator and the thin-plate spline made matters worse, with 4.03 and 4.94\,m, because they overshoot between distant laser tracks.
+
+\begin{table}[!t]
+\centering
+\caption{Scores in spatial CV (240,000 points) and on the frozen strip (60,000 points). Lower RMSE is better.}
+\label{tab:race}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Spatial CV} & \multicolumn{2}{c}{Frozen strip} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Technique & RMSE & LE90 & $R^2$ & RMSE & $R^2$ \\
+\midrule
+Raw CartoDEM & 2.220 & 3.380 & $-0.758$ & 2.241 & $-1.794$ \\
+Median shift & 1.752 & 2.728 & $-0.095$ & 1.404 & $-0.097$ \\
+IDW & 1.868 & 3.017 & $-0.244$ & 1.809 & $-0.820$ \\
+Ordinary kriging & 1.746 & 2.800 & $-0.087$ & 1.731 & $-0.666$ \\
+Thin-plate spline & 4.943 & 7.110 & $-7.717$ & 4.550 & $-10.515$ \\
+Nuth--K\"a\"ab & 1.765 & 2.749 & $-0.112$ & 1.419 & $-0.120$ \\
+Physics (LM) & 1.769 & 2.757 & $-0.116$ & 1.419 & $-0.121$ \\
+Ridge & 1.932 & 2.874 & $-0.332$ & 1.223 & 0.168 \\
+Huber (IRLS) & 1.905 & 2.872 & $-0.295$ & 1.267 & 0.108 \\
+Lasso & 1.914 & 2.869 & $-0.306$ & 1.222 & 0.170 \\
+Kernel ridge & 1.866 & 2.921 & $-0.242$ & 1.222 & 0.170 \\
+Regression-kriging & 1.446 & 2.184 & 0.255 & 1.272 & 0.100 \\
+\midrule
+datum\_rk (Cop.) & 1.000 & 1.514 & 0.643 & 0.848 & 0.600 \\
+datum\_rk (Cop.+AW+NASA) & \textbf{0.980} & \textbf{1.495} & \textbf{0.657} & \textbf{0.804} & \textbf{0.640} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig7_technique_race.png}
+\caption{RMSE of every technique in spatial CV (left) and on the frozen strip (right). The proposed datum-aware models are shown in blue.}
+\label{fig:race}
+\end{figure*}
+
+The frozen strip tells a slightly different story. There, ridge, lasso and kernel ridge (1.222--1.223\,m) beat regression-kriging (1.272\,m). In CV the same models had done worse than a constant shift. The plain regressions are unstable from strip to strip, and a single strip can flatter them. This is exactly why the choice of model was tied to the pooled CV score and not to the frozen strip.
+
+\textit{datum\_rk} improves on every earlier technique on both sets. With Copernicus alone it reaches 1.000\,m in CV and 0.848\,m on the frozen strip. Adding AW3D30 and NASADEM lowers these to 0.980\,m and 0.804\,m, and NMAD and LE90 drop on both sets (CV NMAD 0.721 to 0.711\,m; frozen LE90 1.213 to 1.194\,m). Fig.~\ref{fig:ablation} traces the path step by step. The largest single drop, from 1.446 to 1.000\,m in CV, comes from adding the companion difference together with the datum plane.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig8_ablation.png}
+\caption{Ablation: RMSE as each component is added, in spatial CV and on the frozen strip.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Why $R^2$ stays below 0.7}
+We had set $R^2 = 0.7$ as a stretch target, and it was not met (CV 0.657, frozen 0.640). The frozen strip has the smallest spread of the five, $\operatorname{Var}(\Delta Z) = 1.798$\,m$^2$. Since $R^2 = 1 - \text{RMSE}^2/\operatorname{Var}$, reaching 0.70 there would need an RMSE of $\sqrt{0.30 \times 1.798} = 0.734$\,m, about 0.07\,m below what we achieved. Performance also varied across CV strips: the best fold reached 0.71\,m and the weakest 1.26\,m. The two extra DEMs helped in four of the five strips. A 10,000-row pilot sample had suggested $R^2 \approx 0.77$, and the full data did not confirm it. The pilot overstated the level.
+
+\subsection{Transfer between hills and plains}
+Fig.~\ref{fig:transfer} shows the two transfer tests for the pre-declared techniques. Training on hills and testing on plains is hard for every model. The physics model is the best of them at 1.917\,m against 2.137\,m raw, while ridge (2.352\,m), lasso (3.045\,m) and Huber (3.261\,m) are worse than doing nothing. Training on plains and testing on hills goes far better: kernel ridge reaches 1.272\,m against 2.686\,m raw. Regression coefficients fitted on rugged ground extrapolate badly to flat ground, whereas the physical terms keep their meaning in both settings. \textit{datum\_rk} was not included in the transfer runs; we leave that to future work.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig9_transfer.png}
+\caption{RMSE in the hills-to-plains and plains-to-hills transfer tests (N-K: Nuth--K\"a\"ab, RK: regression-kriging).}
+\label{fig:transfer}
+\end{figure}
+
+\subsection{Statistical significance}
+Fig.~\ref{fig:boot} gives the paired block-bootstrap differences against ordinary kriging, the strongest pure interpolator. Only regression-kriging is significantly better: $\Delta$RMSE $= -0.300$\,m, 95\,\% interval $[-0.383, -0.199]$, Holm-adjusted $p = 0.015$. The median shift, Nuth--K\"a\"ab and the physics model cannot be told apart from kriging, and the linear regressions are significantly worse in CV. For the proposed model, the comparison with a constant shift gives $\Delta$RMSE $= -0.772$\,m, interval $[-0.889, -0.608]$, Holm-adjusted $p = 0.003$. The gain is not an artefact of resampling.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig10_bootstrap.png}
+\caption{Paired 10\,km block-bootstrap difference in CV RMSE against ordinary kriging, with 95\,\% intervals. Blue: significantly better; orange: significantly worse; grey: interval includes zero.}
+\label{fig:boot}
+\end{figure}
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+
+The main lesson is simple: the datum mattered more than the estimator. Five regression variants, from ridge to kernel ridge, finished within 0.07\,m of each other in CV, and none beat a constant shift. As soon as the companion difference and a position plane entered the same linear model, the error dropped by about a third. A difference between two DEMs on different datums is mostly geoid, and the geoid is smooth, so a plane in $x$ and $y$ captures most of it. Once the plane is removed, what remains is the disagreement between two independent measurements of the same ground, and that disagreement tracks the CartoDEM error closely.
+
+This also explains why the global studies in Table~\ref{tab:review} rank Copernicus first and yet do not lead to a CartoDEM correction. Ranking the maps is one task. Combining them is another, and it requires putting them on one datum first.
+
+The model can be inspected at every step. Its coefficients come from (\ref{eq:ridge}), and its residual model is a variogram with three parameters. Each corrected height splits into named parts: companion difference, datum plane, terrain, vegetation and kriged residual. A planner can see why a cell moved by 2\,m, and a reviewer can rerun the model with NumPy alone.
+
+The corrected surface also feeds a flood planning prototype. There, the height above the nearest drainage, $\text{HAND}(x) = Z(x) - Z(c(x))$, is compared with an assumed river rise $h$ \cite{renno2008}. A constant shift cancels out of HAND, and so does the smooth datum tilt. Only the local part of the correction, the difference between a cell and its channel, can change a flood decision. That gives a direct, testable link between DEM accuracy and exposure counts; we leave the measurement of that effect to future work.
+
+\subsection{Limitations}
+\begin{itemize}
+\item \textit{datum\_rk} is post-hoc, and its features were chosen while looking at the latitude strips. The frozen strip guards against the worst of this, but the reported scores are still slightly optimistic.
+\item The datum surface is a fitted plane. A per-point EGM2008 geoid value would replace it exactly, and the plane should not be trusted outside Tamil Nadu.
+\item Steep ground is thinly sampled. In the evaluation residuals only 72 points fall in the steepest class, so the error there is known only roughly.
+\item FABDEM was not merged, and its licence is non-commercial. The terms of use for AW3D30 should be confirmed before any redistribution.
+\item The conformal coverage, Moran's $I$ of the corrected residuals, and \textit{datum\_rk} in the transfer tests were not computed in this round.
+\end{itemize}
+
+% =====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+We corrected the vertical error of CartoDEM over Tamil Nadu against ICESat-2 laser heights using only explicit mathematical models, and we tested each model on ground it had not seen. Of the sixteen pre-declared techniques, regression-kriging won with a CV RMSE of 1.446\,m. The proposed \textit{datum\_rk} model, which places the companion-DEM differences and a geoid plane in one weighted ridge system and then kriges the residual, lowered the RMSE to 0.980\,m in CV and 0.804\,m on the frozen strip, from 2.22 and 2.24\,m for the raw map. It beat a constant shift by 0.772\,m with a block-bootstrap interval that excludes zero. The $R^2$ target of 0.7 was not met; the result is 0.66 in CV and 0.64 on the frozen strip.
+
+Future work will add a per-point geoid, FABDEM, conformal coverage checks and transfer tests for \textit{datum\_rk}. We will also compare these mathematical models with machine-learning models on the same blocks, and measure how much the corrected surface changes flood exposure counts in the Cauvery delta and along the Chennai coast.
+
+% =====================================================================
+\begin{thebibliography}{00}
+
+\bibitem{bhardwaj2024} A. Bhardwaj, H. S. Srivastava, and R. P. Singh, ``Evaluation of CartoDEM with ICESat-2 and GEDI spaceborne LiDAR datasets for parts of plain region in Moga District, Punjab,'' \textit{Environ. Sci. Proc.}, vol. 29, no. 1, Art. no. 73, 2024.
+
+\bibitem{preety2022} K. Preety \textit{et al.}, ``Accuracy assessment, comparative performance, and enhancement of public domain digital elevation models using DGPS,'' \textit{Remote Sens.}, vol. 14, no. 6, Art. no. 1334, 2022.
+
+\bibitem{jain2018} A. Jain \textit{et al.}, ``Vertical accuracy evaluation of SRTM-GL1, GDEM-V2, AW3D30 and CartoDEM-V3.1 of 30-m resolution with dual frequency GNSS for lower Tapi basin India,'' \textit{Geocarto Int.}, 2018.
+
+\bibitem{neuenschwander2019} A. Neuenschwander and K. Pitts, ``The ATL08 land and vegetation product for the ICESat-2 mission,'' \textit{Remote Sens. Environ.}, vol. 221, pp. 247--259, 2019.
+
+\bibitem{shepard1968} D. Shepard, ``A two-dimensional interpolation function for irregularly-spaced data,'' in \textit{Proc. 23rd ACM Nat. Conf.}, 1968, pp. 517--524.
+
+\bibitem{matheron1963} G. Matheron, ``Principles of geostatistics,'' \textit{Econ. Geol.}, vol. 58, no. 8, pp. 1246--1266, 1963.
+
+\bibitem{ouyang2023} Z. Ouyang \textit{et al.}, ``SRTM DEM correction using ensemble machine learning algorithm,'' \textit{Remote Sens.}, vol. 15, no. 16, Art. no. 3946, 2023.
+
+\bibitem{xu2024} W. Xu \textit{et al.}, ``Vertical accuracy assessment and improvement of five high-resolution open-source DEMs using ICESat-2 data and random forest: Chongqing, China,'' \textit{Remote Sens.}, vol. 16, no. 11, Art. no. 1903, 2024.
+
+\bibitem{li2022srtm} Y. Li \textit{et al.}, ``A method for SRTM DEM elevation error correction in forested areas using ICESat-2 data and vegetation classification data,'' \textit{Remote Sens.}, vol. 14, no. 14, Art. no. 3380, 2022.
+
+\bibitem{narin2024} O. G. Narin \textit{et al.}, ``Improving global digital elevation models using space-borne GEDI and ICESat-2 LiDAR altimetry data,'' \textit{Int. J. Digit. Earth}, vol. 17, no. 1, Art. no. 2316113, 2024.
+
+\bibitem{roberts2017} D. R. Roberts \textit{et al.}, ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \textit{Ecography}, vol. 40, no. 8, pp. 913--929, 2017.
+
+\bibitem{page2021} M. J. Page \textit{et al.}, ``The PRISMA 2020 statement: An updated guideline for reporting systematic reviews,'' \textit{BMJ}, vol. 372, Art. no. n71, 2021.
+
+\bibitem{uuemaa2020} E. Uuemaa, S. Ahi, B. Montibeller, M. Muru, and A. Kmoch, ``Vertical accuracy of freely available global digital elevation models (ASTER, AW3D30, MERIT, TanDEM-X, SRTM, and NASADEM),'' \textit{Remote Sens.}, vol. 12, no. 21, Art. no. 3482, 2020.
+
+\bibitem{guth2021} P. L. Guth and T. M. Geoffroy, ``LiDAR point cloud and ICESat-2 evaluation of 1 second global digital elevation models: Copernicus wins,'' \textit{Trans. GIS}, vol. 25, no. 5, pp. 2245--2261, 2021.
+
+\bibitem{li2022global} H. Li \textit{et al.}, ``Global DEMs vary from one to another: An evaluation of newly released Copernicus, NASA and AW3D30 DEM on selected terrains of China using ICESat-2 altimetry data,'' \textit{Int. J. Digit. Earth}, 2022.
+
+\bibitem{nuth2011} C. Nuth and A. K\"a\"ab, ``Co-registration and bias corrections of satellite elevation data sets for quantifying glacier thickness change,'' \textit{The Cryosphere}, vol. 5, no. 1, pp. 271--290, 2011.
+
+\bibitem{yamazaki2017} D. Yamazaki \textit{et al.}, ``A high-accuracy map of global terrain elevations,'' \textit{Geophys. Res. Lett.}, vol. 44, no. 11, pp. 5844--5853, 2017.
+
+\bibitem{kulp2018} S. A. Kulp and B. H. Strauss, ``CoastalDEM: A global coastal digital elevation model improved from SRTM using a neural network,'' \textit{Remote Sens. Environ.}, vol. 206, pp. 231--239, 2018.
+
+\bibitem{hawker2022} L. Hawker \textit{et al.}, ``A 30\,m global map of elevation with forests and buildings removed,'' \textit{Environ. Res. Lett.}, vol. 17, no. 2, Art. no. 024016, 2022.
+
+\bibitem{meadows2021} M. Meadows and M. Wilson, ``A comparison of machine learning approaches to improve free topography data for flood modelling,'' \textit{Remote Sens.}, vol. 13, no. 2, Art. no. 275, 2021.
+
+\bibitem{meyer2019} H. Meyer, C. Reudenbach, S. W\"ollauer, and T. Nauss, ``Importance of spatial predictor variable selection in machine learning applications,'' \textit{Ecol. Model.}, vol. 411, Art. no. 108815, 2019.
+
+\bibitem{cressie1985} N. Cressie, ``Fitting variogram models by weighted least squares,'' \textit{Math. Geol.}, vol. 17, no. 5, pp. 563--586, 1985.
+
+\bibitem{levenberg1944} K. Levenberg, ``A method for the solution of certain non-linear problems in least squares,'' \textit{Quart. Appl. Math.}, vol. 2, no. 2, pp. 164--168, 1944.
+
+\bibitem{marquardt1963} D. W. Marquardt, ``An algorithm for least-squares estimation of nonlinear parameters,'' \textit{J. Soc. Ind. Appl. Math.}, vol. 11, no. 2, pp. 431--441, 1963.
+
+\bibitem{hoerl1970} A. E. Hoerl and R. W. Kennard, ``Ridge regression: Biased estimation for nonorthogonal problems,'' \textit{Technometrics}, vol. 12, no. 1, pp. 55--67, 1970.
+
+\bibitem{huber1964} P. J. Huber, ``Robust estimation of a location parameter,'' \textit{Ann. Math. Statist.}, vol. 35, no. 1, pp. 73--101, 1964.
+
+\bibitem{tibshirani1996} R. Tibshirani, ``Regression shrinkage and selection via the lasso,'' \textit{J. Roy. Statist. Soc. B}, vol. 58, no. 1, pp. 267--288, 1996.
+
+\bibitem{friedman2010} J. Friedman, T. Hastie, and R. Tibshirani, ``Regularization paths for generalized linear models via coordinate descent,'' \textit{J. Stat. Softw.}, vol. 33, no. 1, pp. 1--22, 2010.
+
+\bibitem{williams2001} C. K. I. Williams and M. Seeger, ``Using the Nystr\"om method to speed up kernel machines,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol. 13, 2001, pp. 682--688.
+
+\bibitem{hengl2004} T. Hengl, G. B. M. Heuvelink, and A. Stein, ``A generic framework for spatial prediction of soil variables based on regression-kriging,'' \textit{Geoderma}, vol. 120, pp. 75--93, 2004.
+
+\bibitem{hohle2009} J. H\"ohle and M. H\"ohle, ``Accuracy assessment of digital elevation models by means of robust statistical methods,'' \textit{ISPRS J. Photogramm. Remote Sens.}, vol. 64, no. 4, pp. 398--406, 2009.
+
+\bibitem{kunsch1989} H. R. K\"unsch, ``The jackknife and the bootstrap for general stationary observations,'' \textit{Ann. Statist.}, vol. 17, no. 3, pp. 1217--1241, 1989.
+
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \textit{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.
+
+\bibitem{lei2018} J. Lei, M. G'Sell, A. Rinaldo, R. J. Tibshirani, and L. Wasserman, ``Distribution-free predictive inference for regression,'' \textit{J. Amer. Statist. Assoc.}, vol. 113, no. 523, pp. 1094--1111, 2018.
+
+\bibitem{renno2008} C. D. Renn\'o \textit{et al.}, ``HAND, a new terrain descriptor using SRTM-DEM: Mapping terra-firme rainforest environments in Amazonia,'' \textit{Remote Sens. Environ.}, vol. 112, no. 9, pp. 3469--3481, 2008.
+
+\end{thebibliography}
+
+\end{document}
